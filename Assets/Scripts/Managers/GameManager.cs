@@ -1,0 +1,57 @@
+using System;
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance { get; private set; }
+    private GameState currState;
+    public static Action OnGameStart;
+    public Rules rules;
+    bool hasStarted;
+
+    void Awake()
+    {
+        instance = this;
+    }
+
+    public void StartGame()
+    {
+
+        MenuManager.instance.DisableMenus();
+
+        ChangeState(new Shuffle(this));
+        hasStarted = true;
+
+        OnGameStart?.Invoke();
+
+    }
+
+    public void Update()
+    {
+
+
+        if (currState != null && hasStarted)
+            currState.Update();
+
+    }
+    public void FixedUpdate()
+    {
+
+
+        if (currState != null && hasStarted)
+            currState.FixedUpdate();
+
+    }
+
+    public void ChangeState(GameState newState)
+    {
+        if (currState != null)
+            currState.Exit();
+
+        currState = newState;
+        currState.Enter();
+
+    }
+
+
+}

@@ -4,9 +4,19 @@ using UnityEngine;
 public class DeckGenerator : MonoBehaviour
 {
     public static DeckGenerator instance { get; private set; }
+    [Header("Card Lists")]
+
     public List<CardSO> cardsSO = new List<CardSO>();
     public List<Suit> suits = new List<Suit>();
-    public List<Card> spawnedCards = new List<Card>();
+    //private ones//
+    private List<Card> createdCards = new List<Card>();
+    private List<CardView> spawnedCards = new List<CardView>();
+    [Header("Card Prefabs")]
+    public CardView cardPrefab;
+
+    [Header("SpawnPoints")]
+    [SerializeField] private GameObject deckObj;
+
 
     void Awake()
     {
@@ -15,12 +25,13 @@ public class DeckGenerator : MonoBehaviour
 
     void Start()
     {
-        GSManager.OnGameStart += Generate;
+        GameManager.OnGameStart += Generate;
 
     }
 
     void Generate()
     {
+        //Creating Cards
         for (int i = 0; i < cardsSO.Count; i++)
         {
             if (cardsSO[i] == null) return;
@@ -34,11 +45,28 @@ public class DeckGenerator : MonoBehaviour
                 card.value = cardsSO[i].value;
                 card.suit = suits[x];
 
-                spawnedCards.Add(card);
+                createdCards.Add(card);
 
             }
         }
+        //Spawning Cards
+        for (int i = 0; i < createdCards.Count; i++)
+        {
+            if (createdCards[i] == null) continue;
+            CardView newCard = Instantiate(cardPrefab, deckObj.transform, deckObj.transform);
+            newCard.Override(i);
+            newCard.SetCard(createdCards[i]);
+            spawnedCards.Add(newCard);
 
+        }
+
+
+    }
+
+    public List<CardView> GetDeck()
+    {
+
+        return spawnedCards;
 
     }
 

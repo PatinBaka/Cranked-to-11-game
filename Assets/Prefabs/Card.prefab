@@ -466,6 +466,8 @@ GameObject:
   - component: {fileID: 6952172848668176357}
   - component: {fileID: 1322497332254744676}
   - component: {fileID: 2419302687287398761}
+  - component: {fileID: -5864308420775703755}
+  - component: {fileID: -917677334961360542}
   m_Layer: 0
   m_Name: Card
   m_TagString: Untagged
@@ -595,7 +597,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -611,6 +613,56 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.875, y: 2.625}
   m_EdgeRadius: 0
+--- !u!50 &-5864308420775703755
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5020090388209310359}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &-917677334961360542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5020090388209310359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09e60b754ec80b48a4a0de979dda9d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardView
+  cardSr: {fileID: 6952172848668176357}
+  backSr: {fileID: 124193798384826929}
+  suitSr: {fileID: 1576236560093902862}
+  textNumb1: {fileID: 8138747231527607091}
+  textNumb2: {fileID: 7577033166281448787}
+  group: {fileID: 1322497332254744676}
+  rb: {fileID: -5864308420775703755}
+  card:
+    simbol: 
+    value: 0
+    suit: {fileID: 0}
 --- !u!1 &6428742766826704276
 GameObject:
   m_ObjectHideFlags: 0
