@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance { get; private set; }
     private GameState currState;
     public static Action OnGameStart;
+    public static Action<bool> OnEnablePlay;
     public Rules rules;
     bool hasStarted;
 
@@ -53,5 +54,10 @@ public class GameManager : MonoBehaviour
 
     }
 
+    public void EnablePlay(bool enable)
+    {
+        OnEnablePlay?.Invoke(enable);
+
+    }
 
 }

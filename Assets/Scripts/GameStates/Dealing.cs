@@ -7,12 +7,12 @@ public class Dealing : GameState
     public Dealing(GameManager gm, int diceNumb) : base(gm)
     {
         deck = HandManager.instance.GetDeck();
-        cardsInHand = HandManager.instance.GetHand().ToHashSet();
+        cardsInHand = HandManager.instance.GetHand();
 
         d = diceNumb + cardsInHand.Count;
     }
     List<CardView> deck = new List<CardView>();
-    HashSet<CardView> cardsInHand = new HashSet<CardView>();
+    List<CardView> cardsInHand = new List<CardView>();
     List<CardView> movingOnes = new List<CardView>();
     List<CardView> stoppedOnes = new List<CardView>();
     List<Vector2> positions = new List<Vector2>();
@@ -26,14 +26,22 @@ public class Dealing : GameState
 
         rng = new System.Random(Random.Range(0, 100));
         positions = HandManager.instance.GetPositions(d - cardsInHand.Count);
+        HashSet<CardView> handSet = cardsInHand.ToHashSet();
 
-        while (cardsInHand.Count < d)
+        while (handSet.Count < d)
         {
             int index = rng.Next(0, deck.Count);
-            cardsInHand.Add(deck[index]);
+            handSet.Add(deck[index]);
 
             movingOnes.Add(deck[index]);
             Debug.Log("card added: " + deck[index].card.simbol + " de " + deck[index].card.suit.SuitName);
+
+        }
+        cardsInHand = handSet.ToList();
+
+        for (int i = 0; i < cardsInHand.Count; i++)
+        {
+            cardsInHand[i].Override(i);
 
         }
 

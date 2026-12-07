@@ -7,6 +7,7 @@ public class WaitForPlay : GameState
 
     public override void Enter()
     {
+        gm.EnablePlay(true);
 
     }
     public override void Update()
@@ -15,7 +16,7 @@ public class WaitForPlay : GameState
     }
     public override void Exit()
     {
-
+        gm.EnablePlay(false);
 
     }
 

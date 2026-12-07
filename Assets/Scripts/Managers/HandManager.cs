@@ -7,7 +7,7 @@ public class HandManager : MonoBehaviour
     private List<CardView> hand = new List<CardView>();
     private List<CardView> deckOfCards = new List<CardView>();
     [SerializeField] private Transform HandT;
-    float space = 3f;
+    float space = 1f;
 
 
     void Awake()
@@ -22,7 +22,7 @@ public class HandManager : MonoBehaviour
 
         for (int i = 0; i < amount; i++)
         {
-            Vector2 pos = new Vector2(HandT.position.x + space * i + hand.Count, HandT.position.y);
+            Vector2 pos = new Vector2(HandT.position.x + (space * (i + hand.Count)), HandT.position.y);
             newPositions.Add(pos);
 
         }
@@ -34,7 +34,7 @@ public class HandManager : MonoBehaviour
     public void SetHand(List<CardView> cards)
     {
         hand = cards;
-
+        deckOfCards.RemoveAll(c => hand.Contains(c));
     }
     public void AddToHand(List<CardView> cards)
     {
