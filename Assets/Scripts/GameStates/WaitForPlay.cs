@@ -7,8 +7,10 @@ public class WaitForPlay : GameState
 
     public override void Enter()
     {
-        Debug.Log("waiting for play");
-        gm.EnablePlay(true);
+        if (gm.CanPlayHand())
+            gm.EnablePlay(true);
+        
+
 
     }
     public override void Update()

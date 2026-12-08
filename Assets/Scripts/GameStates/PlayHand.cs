@@ -17,6 +17,7 @@ public class PlayHand : GameState
 
     public override void Enter()
     {
+        if (!gm.AddPlayHand()) return;
         positions = PlayManager.instance.selectedPlay.SendCards(cards);
         movingOnes = cards;
 
@@ -38,12 +39,12 @@ public class PlayHand : GameState
         else if (!stoped)
         {
             stoped = true;
-            GameManager.instance.ChangeState(new WaitForPlay(gm));
+            GameManager.instance.ChangeState(new VerifyPoints(gm, cards));
         }
     }
     public override void Exit()
     {
-        
+
 
     }
 

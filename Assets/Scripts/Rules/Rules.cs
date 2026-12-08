@@ -9,7 +9,10 @@ public class Rules : ScriptableObject
     public int startMult = 1;
     public float startMoney = 0;
     public int maxPlays = 10;
+    public int maxPlayHands = 4;
     public Suit[] suits;
     public CardSO[] cardsSO;
+    public PlayerData startPlayerData;
+    public PlayerData playterData;
 
 }

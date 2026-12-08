@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     private GameState currState;
     public static Action OnGameStart;
     public static Action<bool> OnEnablePlay;
+    int handsPlayed = 0;
     public Rules rules;
     bool hasStarted;
 
@@ -52,6 +53,19 @@ public class GameManager : MonoBehaviour
         currState = newState;
         currState.Enter();
 
+    }
+    public bool AddPlayHand()
+    {
+        if (handsPlayed >= rules.maxPlayHands) return false;
+
+        handsPlayed++;
+        return true;
+    }
+    public bool CanPlayHand()
+    {
+        if (handsPlayed >= rules.maxPlayHands) return false;
+
+        return true;
     }
 
     public void EnablePlay(bool enable)
