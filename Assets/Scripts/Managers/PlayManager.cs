@@ -27,7 +27,7 @@ public class PlayManager : MonoBehaviour
 
     private void OnStart()
     {
-        plays.Add(AddPlay());
+        AddPlay();
         selectedPlay = plays.FirstOrDefault();
 
         for (int i = 0; i < plays.Count; i++)

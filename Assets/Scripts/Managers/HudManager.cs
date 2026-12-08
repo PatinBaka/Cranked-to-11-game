@@ -33,7 +33,7 @@ public class HudManager : MonoBehaviour
 
     void EnablePlay(bool enable)
     {
-        playButton.enabled = enable;
+        playButton.interactable = enable;
     }
 
 }

@@ -68,7 +68,7 @@ public class HandManager : MonoBehaviour
     public void PlayHand()
     {
         if (hand.Count <= 0) return;
-        GameManager.instance.ChangeState(new PlayHand(GameManager.instance, hand));
+        GameManager.instance.ChangeState(new PlayHand(GameManager.instance, new List<CardView>(hand)));
         hand.Clear();
     }
 
