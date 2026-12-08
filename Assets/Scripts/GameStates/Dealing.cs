@@ -9,7 +9,7 @@ public class Dealing : GameState
         deck = HandManager.instance.GetDeck();
         cardsInHand = HandManager.instance.GetHand();
 
-        d = diceNumb + cardsInHand.Count;
+        d = diceNumb;
     }
     List<CardView> deck = new List<CardView>();
     List<CardView> cardsInHand = new List<CardView>();
@@ -24,17 +24,21 @@ public class Dealing : GameState
     public override void Enter()
     {
 
-        rng = new System.Random(Random.Range(0, 100));
-        positions = HandManager.instance.GetPositions(d - cardsInHand.Count);
-        HashSet<CardView> handSet = cardsInHand.ToHashSet();
 
-        while (handSet.Count < d)
+        rng = new System.Random(Random.Range(0, 100));
+
+        HashSet<CardView> handSet = cardsInHand.ToHashSet();
+        deck.RemoveAll(c => cardsInHand.Contains(c));
+        d = Mathf.Min(d, deck.Count);
+        positions = HandManager.instance.GetPositions(d);
+
+        for (int i = 0; i < d; i++)
         {
             int index = rng.Next(0, deck.Count);
             handSet.Add(deck[index]);
-
             movingOnes.Add(deck[index]);
-            Debug.Log("card added: " + deck[index].card.simbol + " de " + deck[index].card.suit.SuitName);
+
+            deck.RemoveAt(index);
 
         }
         cardsInHand = handSet.ToList();

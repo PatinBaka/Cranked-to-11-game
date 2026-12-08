@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Rules", menuName = "Cards / Rules")]
@@ -7,5 +8,8 @@ public class Rules : ScriptableObject
     public int minCardsGet = 1;
     public int startMult = 1;
     public float startMoney = 0;
+    public int maxPlays = 10;
+    public Suit[] suits;
+    public CardSO[] cardsSO;
 
 }

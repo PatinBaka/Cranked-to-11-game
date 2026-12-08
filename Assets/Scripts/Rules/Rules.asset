@@ -16,3 +16,20 @@ MonoBehaviour:
   minCardsGet: 1
   startMult: 1
   startMoney: 0
+  maxPlays: 10
+  suits:
+  - {fileID: 11400000, guid: 005a5bf4fd8302a42aac5b8251d84859, type: 2}
+  - {fileID: 11400000, guid: e886b450c86d88e47ae8df39b280728b, type: 2}
+  - {fileID: 11400000, guid: d4fa168094caa6b49a9a0d9c0c34be2b, type: 2}
+  - {fileID: 11400000, guid: 76ed36602ab666d49875da67bd54774c, type: 2}
+  cardsSO:
+  - {fileID: 11400000, guid: a9850cb2ff3464e46aab4c99925d84d7, type: 2}
+  - {fileID: 11400000, guid: 2daa1b1cdfb13524485071199834bf79, type: 2}
+  - {fileID: 11400000, guid: cea3d1b923e3d484fb854fb0e8c1f0c7, type: 2}
+  - {fileID: 11400000, guid: 7601991d926210149afe8e3598c14203, type: 2}
+  - {fileID: 11400000, guid: 90db973457512e748a6647067b5d03d2, type: 2}
+  - {fileID: 11400000, guid: dc03fa7d2797e874a8dc1017cd589e4d, type: 2}
+  - {fileID: 11400000, guid: 3d9695ba57b4fe14cb4f5c1446a2f393, type: 2}
+  - {fileID: 11400000, guid: 0003455740908a14fab6c44de1340244, type: 2}
+  - {fileID: 11400000, guid: c65f7e165513b934ca4080b8c58304f7, type: 2}
+  - {fileID: 11400000, guid: 1fd86adf4524a614c9d5de68b60967d5, type: 2}

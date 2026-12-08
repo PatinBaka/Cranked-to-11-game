@@ -12,7 +12,7 @@ public class CardView : MonoBehaviour
     [SerializeField] private SortingGroup group;
     [SerializeField] private Rigidbody2D rb;
     public Card card;
-    float speed = 12f;
+    float speed = 30f;
     float minDist = 0.05f;
 
     public void SetCard(Card newCard)
@@ -37,20 +37,18 @@ public class CardView : MonoBehaviour
 
     }
 
-    public bool Move(Vector2 alvo)
+    public bool Move(Vector2 target)
     {
-        float d = Vector2.Distance(transform.position, alvo);
-        if (d <= minDist)
+        Vector2 curr = transform.position;
+
+        if (Vector2.Distance(curr, target) <= minDist)
         {
-            rb.linearVelocity = Vector2.zero;
-            transform.position = alvo;
+            transform.position = target;
             return false;
         }
-        else
-        {
-            rb.linearVelocity = alvo * speed * Time.deltaTime;
-            return true;
-        }
+        transform.position = Vector2.MoveTowards(curr, target, speed * Time.deltaTime);
+        return true;
+
 
     }
 

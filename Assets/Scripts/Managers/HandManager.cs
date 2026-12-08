@@ -65,4 +65,11 @@ public class HandManager : MonoBehaviour
         return hand;
     }
 
+    public void PlayHand()
+    {
+        if (hand.Count <= 0) return;
+        GameManager.instance.ChangeState(new PlayHand(GameManager.instance, hand));
+        hand.Clear();
+    }
+
 }
