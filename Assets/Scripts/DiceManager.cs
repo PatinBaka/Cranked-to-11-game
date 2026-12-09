@@ -9,8 +9,8 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Rigidbody rb;
 
     [SerializeField] private Transform[] Faces;
-    float rotat = 4f;
-    float force = 4f;
+    float force = 5f;
+    float torque = 10f;
 
 
     [SerializeField] private Rules rules;
@@ -18,6 +18,10 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
     private int lastDNumber;
     bool canPlay;
 
+    void Awake()
+    {
+        instance = this;
+    }
     void OnEnable()
     {
         GameManager.OnEnablePlay += VerifyIfPlayable;
@@ -47,8 +51,8 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
     void ThrowDice()
     {
         rb.rotation = Random.rotation;
-        rb.AddForce(Vector3.up * 5f + Random.insideUnitSphere, ForceMode.Impulse);
-        rb.AddTorque(Random.insideUnitSphere * 10, ForceMode.Impulse);
+        rb.AddForce(Vector3.up * force + Random.insideUnitSphere, ForceMode.Impulse);
+        rb.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);
 
         StartCoroutine(WaitForDice());
 

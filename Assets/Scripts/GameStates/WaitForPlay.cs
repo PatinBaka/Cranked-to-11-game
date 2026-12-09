@@ -7,9 +7,9 @@ public class WaitForPlay : GameState
 
     public override void Enter()
     {
-        if (gm.CanPlayHand())
+        if (BlindManager.instance.CanPlayHand())
             gm.EnablePlay(true);
-        
+
 
 
     }

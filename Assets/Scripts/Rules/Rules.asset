@@ -17,6 +17,7 @@ MonoBehaviour:
   startMult: 1
   startMoney: 0
   maxPlays: 10
+  maxPlayHands: 4
   suits:
   - {fileID: 11400000, guid: 005a5bf4fd8302a42aac5b8251d84859, type: 2}
   - {fileID: 11400000, guid: e886b450c86d88e47ae8df39b280728b, type: 2}
@@ -33,3 +34,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0003455740908a14fab6c44de1340244, type: 2}
   - {fileID: 11400000, guid: c65f7e165513b934ca4080b8c58304f7, type: 2}
   - {fileID: 11400000, guid: 1fd86adf4524a614c9d5de68b60967d5, type: 2}
+  startPlayerData: {fileID: 11400000, guid: ddf9f16a93b80e847b91ec87a6d1adb3, type: 2}
+  playterData: {fileID: 11400000, guid: 3984b166332bf504baeea3c655af890c, type: 2}
+  blinds:
+  - {fileID: 11400000, guid: 493f9b137b1bfe64a8b0031cfdf48b9a, type: 2}
+  - {fileID: 11400000, guid: d81dd59de5f36084ba9d05e9218e3d0c, type: 2}
+  - {fileID: 11400000, guid: 4242ab33824ac1748bc173224cc85d6b, type: 2}
+  - {fileID: 11400000, guid: b2efbc18d39a49a45ab33ca90010fc74, type: 2}
+  - {fileID: 11400000, guid: db82c244b11baf04296534d2ee6a2b01, type: 2}
+  - {fileID: 11400000, guid: fba3b1573d5de8749a162161ace4747d, type: 2}

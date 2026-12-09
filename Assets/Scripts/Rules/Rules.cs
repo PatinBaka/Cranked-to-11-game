@@ -14,5 +14,6 @@ public class Rules : ScriptableObject
     public CardSO[] cardsSO;
     public PlayerData startPlayerData;
     public PlayerData playterData;
+    public Blind[] blinds;
 
 }

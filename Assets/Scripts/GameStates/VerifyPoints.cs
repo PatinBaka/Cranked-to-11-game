@@ -20,9 +20,13 @@ public class VerifyPoints : GameState
     public override void Enter()
     {
         int somate = 0;
+        float mult = gm.rules.playterData.multiplier;
+        float tokens = gm.rules.playterData.tokens;
+
         for (int i = 0; i < cards.Count; i++)
         {
             somate += cards[i].value;
+            mult += cards[i].suit.multi;
 
         }
 
@@ -32,7 +36,17 @@ public class VerifyPoints : GameState
         else
             percent = (2 * x - somate) / 21;
 
-        points = gm.rules.playterData.multiplier * gm.rules.playterData.pointBase * percent;
+        points = mult * tokens * percent;
+
+        PointManager.instance.SetPlay(points, mult, tokens);
+
+        Debug.Log("Points achieved " + points);
+
+        if (BlindManager.instance.CanPlayHand())
+            gm.ChangeState(new WaitForPlay(gm));
+        else
+            gm.ChangeState(new FinishPlays(gm));
+
 
     }
     public override void Update()
@@ -41,7 +55,7 @@ public class VerifyPoints : GameState
     }
     public override void Exit()
     {
-
+        PointManager.instance.UnsetPlay();
 
     }
 }

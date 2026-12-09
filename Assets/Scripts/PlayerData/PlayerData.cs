@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerData : ScriptableObject
 {
     public float multiplier = 1;
-    public float pointBase = 20;
+    public float tokens = 20;
     public float clubsMulti = 1,
                 heartsMulti = 1,
                 spadesMulti = 1,
