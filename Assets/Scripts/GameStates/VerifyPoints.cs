@@ -13,7 +13,7 @@ public class VerifyPoints : GameState
     }
 
     List<CardView> cardViews;
-    List<Card> cards;
+    List<Card> cards = new List<Card>();
     float percent;
     float points;
     int x = 21;
@@ -32,11 +32,11 @@ public class VerifyPoints : GameState
 
 
         if (somate <= x)
-            percent = somate / x * 10;
+            percent = (float)somate / x * 10;
         else
-            percent = (2 * x - somate) / 21;
+            percent = (float)(2 * x - somate) / 21;
 
-        points = mult * tokens * percent;
+        points = Mathf.RoundToInt(mult * tokens * percent);
 
         PointManager.instance.SetPlay(points, mult, tokens);
 

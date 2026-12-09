@@ -23,7 +23,7 @@ public class BlindManager : MonoBehaviour
         maxRounds = rules.blinds.Length;
         selectedBlind = rules.blinds[round - 1];
         target = selectedBlind.target;
-
+    
         return selectedBlind.BlindName;
     }
 

@@ -49,6 +49,8 @@ public class TransitionScreen : MonoBehaviour
             yield return null;
         }
 
+
+        action?.Invoke();
         fadeRoutine = null;
 
     }
