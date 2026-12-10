@@ -26,29 +26,24 @@ public class TransitionScreen : MonoBehaviour
 
     IEnumerator fade(float duration, Action action = null)
     {
-        float t1 = duration / 3;
-        float t2 = duration / 3;
-        float t3 = duration / 3;
+        float t1 = duration / 2;
+        float t2 = duration / 2;
 
+        group.alpha = 1;
+        yield return null;
+
+        group.alpha = 1;
         while (t1 > 0)
         {
             t1 -= Time.deltaTime;
-            group.alpha += 1 / duration / 3;
             yield return null;
         }
-        group.alpha = 1;
         while (t2 > 0)
         {
             t2 -= Time.deltaTime;
+            group.alpha -= 1 / duration / 2;
             yield return null;
         }
-        while (t3 > 0)
-        {
-            t3 -= Time.deltaTime;
-            group.alpha -= 1 / duration / 3;
-            yield return null;
-        }
-
 
         action?.Invoke();
         fadeRoutine = null;

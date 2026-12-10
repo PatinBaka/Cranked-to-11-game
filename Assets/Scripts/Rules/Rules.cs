@@ -4,12 +4,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Rules", menuName = "Cards / Rules")]
 public class Rules : ScriptableObject
 {
-    public int maxCardsGet = 4;
-    public int minCardsGet = 1;
+    public int Numb = 35;
+    public int CardsPlay = 4;
+    public int Discards = 3;
     public int startMult = 1;
-    public float startMoney = 0;
-    public int maxPlays = 10;
-    public int maxPlayHands = 4;
     public Suit[] suits;
     public CardSO[] cardsSO;
     public PlayerData startPlayerData;

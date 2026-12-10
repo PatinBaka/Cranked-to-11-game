@@ -5,8 +5,8 @@ using UnityEngine;
 public class PlayManager : MonoBehaviour
 {
     public static PlayManager instance { get; private set; }
-    [SerializeField] private Rules rules;
-    List<Play> plays = new List<Play>();
+    public Rules rules;
+    Play play;
     public Play selectedPlay;
     [SerializeField] private GameObject pContainer;
     [SerializeField] private Play playPrefab;
@@ -28,30 +28,27 @@ public class PlayManager : MonoBehaviour
     private void OnStart()
     {
         AddPlay();
-        selectedPlay = plays.FirstOrDefault();
+        selectedPlay.SetPlay(rules.suits[Random.Range(0, rules.suits.Length)]);
 
-        for (int i = 0; i < plays.Count; i++)
-        {
-            plays[i].SetPlay(rules.suits[Random.Range(0, rules.suits.Length)]);
 
-        }
 
     }
 
-    public Play AddPlay()
+    public void AddPlay()
     {
+        if (selectedPlay != null) return;
 
         Play newPlay = Instantiate(playPrefab, pContainer.transform);
-        plays.Add(newPlay);
+        selectedPlay = newPlay;
 
-        return newPlay;
+
     }
-
-
-    public void SelectAPlay(Play play)
+    public void VerifyPlays()
     {
-        selectedPlay = play;
+        if (!selectedPlay.IsAvaileble())
+            selectedPlay.ResetPlay(rules.suits[Random.Range(0, rules.suits.Length)]);
 
     }
+
 
 }

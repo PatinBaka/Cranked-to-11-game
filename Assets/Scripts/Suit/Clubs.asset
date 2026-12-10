@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Clubs
   m_EditorClassIdentifier: Assembly-CSharp::Suit
   SuitName: Clubs
+  multi: 1
   sprite: {fileID: 5450339009769111893, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
-  color: {r: 0, g: 0.00049454346, b: 0.012971699, a: 0}
+  color: {r: 0, g: 0.00049454346, b: 0.012971699, a: 1}

@@ -5,16 +5,26 @@ using UnityEngine.UI;
 public class HudManager : MonoBehaviour
 {
     public static HudManager instance { get; private set; }
-
+    PointManager pointManager;
+    BlindManager blindManager;
     public Button playButton;
     [SerializeField] private TextMeshProUGUI pointsText;
-    [SerializeField] private TextMeshProUGUI cashText;
+    [SerializeField] private TextMeshProUGUI multiText;
+    [SerializeField] private TextMeshProUGUI tokensText;
+
+    [SerializeField] private TextMeshProUGUI handsLeftText;
+    [SerializeField] private TextMeshProUGUI discardsText;
 
 
     void Awake()
     {
         instance = this;
         playButton.onClick.AddListener(PlayHand);
+    }
+    void Start()
+    {
+        blindManager = BlindManager.instance;
+        pointManager = PointManager.instance;
     }
     void OnEnable()
     {
@@ -34,6 +44,37 @@ public class HudManager : MonoBehaviour
     void EnablePlay(bool enable)
     {
         playButton.interactable = enable;
+    }
+
+    void Update()
+    {
+        UpdatePlaysLeft();
+    }
+
+    void UpdatePlaysLeft()
+    {
+        handsLeftText.text = blindManager.GetHandsLeft();
+        discardsText.text = blindManager.GetDiscardsLeft();
+
+    }
+
+    public void SetPlay(float points, float newMulti, float newTokens)
+    {
+        float sMult = newMulti + pointManager.multi;
+        float sTokens = newTokens + pointManager.tokens;
+        pointManager.currPoints += points;
+        pointsText.text = pointManager.currPoints.ToString();
+        multiText.text = sMult.ToString();
+        tokensText.text = sTokens.ToString();
+
+
+    }
+    public void UnsetPlay()
+    {
+        multiText.text = "" + pointManager.multi;
+        tokensText.text = "" + pointManager.tokens;
+
+
     }
 
 }

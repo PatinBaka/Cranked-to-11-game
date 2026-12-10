@@ -16,9 +16,16 @@ public class VerifyPoints : GameState
     List<Card> cards = new List<Card>();
     float percent;
     float points;
-    int x = 21;
+    int x;
+    float duration = 6f;
+    float currTime;
+    bool hided;
+    bool ended;
+
     public override void Enter()
     {
+        x = gm.rules.Numb;
+
         int somate = 0;
         float mult = gm.rules.playterData.multiplier;
         float tokens = gm.rules.playterData.tokens;
@@ -32,38 +39,73 @@ public class VerifyPoints : GameState
 
 
         if (somate <= x)
-            percent = (float)somate / x * 10;
+            percent = (float)somate / x;
         else
-            percent = (float)(2 * x - somate) / 21;
+            percent = (float)(2 * x - somate) / x;
 
-        points = Mathf.RoundToInt(mult * tokens * percent);
+        points += Mathf.Round(mult * tokens * percent);
 
-        PointManager.instance.SetPlay(points, mult, tokens);
+        HudManager.instance.SetPlay(points, mult, tokens);
 
         Debug.Log("Points achieved " + points);
 
-        bool achieved = PointManager.instance.TargetAchieved();
-        bool canPlay = BlindManager.instance.CanPlayHand();
 
-        if (achieved || !canPlay && achieved)
 
-            gm.ChangeState(new FinishBlind(gm, achieved));
 
-        else if (canPlay)
-            gm.ChangeState(new WaitForPlay(gm));
-        else if (!canPlay && !achieved)
-            gm.ChangeState(new FinishBlind(gm, achieved));
+        foreach (CardView card in cardViews)
+        {
+            card.TurnFace(true);
+
+        }
 
 
 
     }
     public override void Update()
     {
+        if (currTime < duration)
+        {
+            currTime += Time.deltaTime;
+
+        }
+        else if (!hided)
+        {
+            hided = true;
+
+            foreach (CardView card in cardViews)
+            {
+                card.TurnFace(false);
+
+            }
+        }
+        else if (!ended)
+        {
+            ended = true;
+            bool achieved = PointManager.instance.TargetAchieved();
+            bool canPlay = BlindManager.instance.CanPlayHand();
+
+            if (achieved || !canPlay && achieved)
+            {
+                PlayManager.instance.VerifyPlays();
+                gm.ChangeState(new FinishBlind(gm, achieved));
+            }
+            else if (canPlay)
+            {
+                PlayManager.instance.VerifyPlays();
+                gm.ChangeState(new WaitForPlay(gm));
+            }
+            else if (!canPlay && !achieved)
+            {
+                gm.ChangeState(new FinishBlind(gm, achieved));
+            }
+
+        }
 
     }
     public override void Exit()
     {
-        PointManager.instance.UnsetPlay();
+        HudManager.instance.UnsetPlay();
 
     }
+
 }

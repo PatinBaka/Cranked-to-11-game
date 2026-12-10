@@ -11,15 +11,18 @@ public class CardView : MonoBehaviour
     [SerializeField] private TextMeshPro textNumb2;
     [SerializeField] private SortingGroup group;
     [SerializeField] private Rigidbody2D rb;
-    public Card card;
+    public Card card { get; private set; }
     float speed = 30f;
     float minDist = 0.05f;
 
     public void SetCard(Card newCard)
     {
         suitSr.sprite = newCard.suit.sprite;
+        suitSr.color = newCard.suit.color;
         textNumb1.text = newCard.simbol;
         textNumb2.text = newCard.simbol;
+        textNumb1.color = newCard.suit.color;
+        textNumb2.color = newCard.suit.color;
 
         card = newCard;
 

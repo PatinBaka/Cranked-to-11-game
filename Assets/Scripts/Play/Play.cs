@@ -1,43 +1,60 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Play : MonoBehaviour
 {
-    [SerializeField] private Image img;
-    [SerializeField] private Button button;
     [SerializeField] private CardView cardShow;
     [SerializeField] private RectTransform cardsPoint;
 
     List<CardView> cards = new List<CardView>();
 
     float space = 0.7f;
-    private bool canInteract;
-    Color onColor = Color.white;
-    Color offColor = Color.gray4;
-
-    void Awake()
-    {
-        button.onClick.AddListener(SelectPlay);
-    }
+    Coroutine setCoroutine;
+    bool availeble;
 
     public void SetPlay(Suit newSuit)
     {
+        if (setCoroutine != null) StopCoroutine(setCoroutine);
+        setCoroutine = StartCoroutine(AnimSetPlay(newSuit));
+
+    }
+    public void ResetPlay(Suit newSuit)
+    {
+        if (setCoroutine != null) StopCoroutine(setCoroutine);
+        setCoroutine = StartCoroutine(AnimSetPlay(newSuit));
+
+    }
+    public bool IsAvaileble()
+    {
+        return availeble;
+    }
+
+    IEnumerator AnimSetPlay(Suit newSuit)
+    {
+        cardShow.TurnFace(false);
+        EnableInteract(false);
+
+        if (cards.Count > 0)
+            for (int i = 0; i < cards.Count; i++)
+            {
+                Destroy(cards[i].gameObject);
+            }
+        cards.Clear();
+
         Card card = new Card();
         card.suit = newSuit;
-        card.simbol = "21";
+        card.simbol = PlayManager.instance.rules.Numb + "";
         card.value = 0;
 
         cardShow.SetCard(card);
+        yield return new WaitForSeconds(2f);
+
         cardShow.TurnFace(true);
-
-        button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(SelectPlay);
-
         EnableInteract(true);
 
     }
-
 
     public List<Vector2> SendCards(List<CardView> newCards)
     {
@@ -54,26 +71,15 @@ public class Play : MonoBehaviour
             newPositions.Add(pos);
 
         }
-
+        availeble = false;
         return newPositions;
 
     }
 
-    void SelectPlay()
-    {
-        PlayManager.instance.SelectAPlay(this);
-
-    }
 
     public void EnableInteract(bool enable)
     {
-        canInteract = enable;
-
-        if (enable)
-            img.color = onColor;
-        else
-            img.color = offColor;
-
+        availeble = enable;
     }
 
 

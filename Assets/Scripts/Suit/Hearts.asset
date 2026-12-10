@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Hearts
   m_EditorClassIdentifier: Assembly-CSharp::Suit
   SuitName: Hearts
+  multi: 1
   sprite: {fileID: 6830464456911087719, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
-  color: {r: 0.9528302, g: 0.100442514, b: 0.04045032, a: 0}
+  color: {r: 0.9528302, g: 0.100442514, b: 0.04045032, a: 1}

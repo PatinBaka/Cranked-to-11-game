@@ -53,7 +53,9 @@ public class DeckGenerator : MonoBehaviour
         for (int i = 0; i < createdCards.Count; i++)
         {
             if (createdCards[i] == null) continue;
+
             CardView newCard = Instantiate(cardPrefab, deckObj.transform, deckObj.transform);
+            newCard.transform.position = deckObj.transform.position;
             newCard.Override(i);
             newCard.SetCard(createdCards[i]);
             spawnedCards.Add(newCard);

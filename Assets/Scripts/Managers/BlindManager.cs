@@ -6,6 +6,7 @@ public class BlindManager : MonoBehaviour
     public Rules rules;
     Blind selectedBlind;
     int handsPlayed;
+    int discardsPlayed;
     int round;
     int maxRounds;
     float target;
@@ -29,16 +30,25 @@ public class BlindManager : MonoBehaviour
 
     public bool AddPlayHand()
     {
-        if (handsPlayed >= rules.maxPlayHands) return false;
+        if (handsPlayed >= rules.CardsPlay) return false;
 
         handsPlayed++;
         return true;
     }
     public bool CanPlayHand()
     {
-        if (handsPlayed >= rules.maxPlayHands) return false;
+        if (handsPlayed >= rules.CardsPlay) return false;
 
         return true;
+    }
+
+    public string GetHandsLeft()
+    {
+        return rules.CardsPlay - handsPlayed + "";
+    }
+    public string GetDiscardsLeft()
+    {
+        return rules.Discards - discardsPlayed + "";
     }
 
     public int GetTarget()
