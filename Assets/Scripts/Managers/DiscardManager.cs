@@ -11,9 +11,10 @@ public class DiscardManager : MonoBehaviour
         instance = this;
     }
 
-    public void Discard(List<CardView> newDiscards)
+    public void Discard(List<CardView> newDiscards, bool count)
     {
-        BlindManager.instance.AddDiscard();
+        if (count)
+            BlindManager.instance.AddDiscard();
         for (int i = 0; i < newDiscards.Count; i++)
             cards.Add(newDiscards[i]);
 

@@ -18,7 +18,7 @@ public class Discard : GameState
     public override void Enter()
     {
 
-        DiscardManager.instance.Discard(cards);
+        DiscardManager.instance.Discard(cards, true);
         position = DiscardManager.instance.transform.position;
         movingOnes = cards;
         HudManager.instance.SetPlay(0, 0, 0);

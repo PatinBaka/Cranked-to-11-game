@@ -16,10 +16,6 @@ public class Play : MonoBehaviour
     Coroutine setCoroutine;
     bool availeble;
 
-    void Start()
-    {
-        discardManager = DiscardManager.instance;
-    }
     public void SetPlay(Suit newSuit)
     {
         if (setCoroutine != null) StopCoroutine(setCoroutine);
@@ -39,14 +35,18 @@ public class Play : MonoBehaviour
 
     IEnumerator AnimSetPlay(Suit newSuit)
     {
+        if (discardManager == null)
+            discardManager = DiscardManager.instance;
+
         cardShow.TurnFace(false);
         EnableInteract(false);
 
         Vector2 pos = discardManager.transform.position;
+        discardManager.Discard(new List<CardView>(cards), false);
+
         if (cards.Count > 0)
             for (int i = 0; i < cards.Count; i++)
             {
-                discardManager.Discard(new List<CardView>(cards));
                 cards[i].Move(pos);
             }
         cards.Clear();
