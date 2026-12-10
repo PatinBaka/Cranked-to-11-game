@@ -8,6 +8,7 @@ public class HudManager : MonoBehaviour
     PointManager pointManager;
     BlindManager blindManager;
     public Button playButton;
+    public Button discardButton;
     [SerializeField] private TextMeshProUGUI pointsText;
     [SerializeField] private TextMeshProUGUI multiText;
     [SerializeField] private TextMeshProUGUI tokensText;
@@ -20,6 +21,7 @@ public class HudManager : MonoBehaviour
     {
         instance = this;
         playButton.onClick.AddListener(PlayHand);
+        discardButton.onClick.AddListener(DiscardHand);
     }
     void Start()
     {
@@ -29,10 +31,12 @@ public class HudManager : MonoBehaviour
     void OnEnable()
     {
         GameManager.OnEnablePlay += EnablePlay;
+        GameManager.OnEnableDiscard += EnableDiscard;
     }
     void OnDisable()
     {
         GameManager.OnEnablePlay -= EnablePlay;
+        GameManager.OnEnableDiscard -= EnableDiscard;
     }
 
     void PlayHand()
@@ -40,10 +44,19 @@ public class HudManager : MonoBehaviour
         HandManager.instance.PlayHand();
 
     }
+    void DiscardHand()
+    {
+        HandManager.instance.DiscardyHand();
+
+    }
 
     void EnablePlay(bool enable)
     {
         playButton.interactable = enable;
+    }
+    void EnableDiscard(bool enable)
+    {
+        discardButton.interactable = enable;
     }
 
     void Update()

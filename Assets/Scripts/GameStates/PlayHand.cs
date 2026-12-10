@@ -17,7 +17,7 @@ public class PlayHand : GameState
 
     public override void Enter()
     {
-        if (!BlindManager.instance.AddPlayHand()) return;
+        if (!BlindManager.instance.AddPlayHand()) Debug.Log("acabou as jogadas");
         positions = PlayManager.instance.selectedPlay.SendCards(cards);
         movingOnes = cards;
 

@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class Play : MonoBehaviour
 {
+    DiscardManager discardManager;
+
     [SerializeField] private CardView cardShow;
     [SerializeField] private RectTransform cardsPoint;
 
@@ -14,6 +16,10 @@ public class Play : MonoBehaviour
     Coroutine setCoroutine;
     bool availeble;
 
+    void Start()
+    {
+        discardManager = DiscardManager.instance;
+    }
     public void SetPlay(Suit newSuit)
     {
         if (setCoroutine != null) StopCoroutine(setCoroutine);
@@ -36,10 +42,12 @@ public class Play : MonoBehaviour
         cardShow.TurnFace(false);
         EnableInteract(false);
 
+        Vector2 pos = discardManager.transform.position;
         if (cards.Count > 0)
             for (int i = 0; i < cards.Count; i++)
             {
-                Destroy(cards[i].gameObject);
+                discardManager.Discard(new List<CardView>(cards));
+                cards[i].Move(pos);
             }
         cards.Clear();
 

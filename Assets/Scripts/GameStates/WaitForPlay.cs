@@ -7,8 +7,15 @@ public class WaitForPlay : GameState
 
     public override void Enter()
     {
-        if (BlindManager.instance.CanPlayHand())
-            gm.EnablePlay(true);
+        if (HandManager.instance.GetDeck().Count == 0)
+        {
+            GameManager.instance.ChangeState(new Shuffle(gm));
+        }
+        else
+        {
+            gm.EnablePlay(BlindManager.instance.CanPlayHand());
+            gm.EnableDiscard(BlindManager.instance.CanDiscard());
+        }
 
 
 

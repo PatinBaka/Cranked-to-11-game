@@ -7,7 +7,9 @@ public class GameManager : MonoBehaviour
     private GameState currState;
     public static Action OnGameStart;
     public static Action<bool> OnEnablePlay;
+    public static Action<bool> OnEnableDiscard;
 
+    public BoxValue boxValPrefab;
     public Rules rules;
     bool hasStarted;
 
@@ -57,6 +59,11 @@ public class GameManager : MonoBehaviour
     public void EnablePlay(bool enable)
     {
         OnEnablePlay?.Invoke(enable);
+
+    }
+    public void EnableDiscard(bool enable)
+    {
+        OnEnableDiscard?.Invoke(enable);
 
     }
 

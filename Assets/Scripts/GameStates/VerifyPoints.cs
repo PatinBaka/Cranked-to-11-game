@@ -50,15 +50,11 @@ public class VerifyPoints : GameState
         Debug.Log("Points achieved " + points);
 
 
-
-
         foreach (CardView card in cardViews)
         {
             card.TurnFace(true);
 
         }
-
-
 
     }
     public override void Update()

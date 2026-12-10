@@ -35,9 +35,22 @@ public class BlindManager : MonoBehaviour
         handsPlayed++;
         return true;
     }
+    public bool AddDiscard()
+    {
+        if (discardsPlayed >= rules.Discards) return false;
+
+        discardsPlayed++;
+        return true;
+    }
     public bool CanPlayHand()
     {
         if (handsPlayed >= rules.CardsPlay) return false;
+
+        return true;
+    }
+    public bool CanDiscard()
+    {
+        if (discardsPlayed >= rules.Discards) return false;
 
         return true;
     }
@@ -50,6 +63,7 @@ public class BlindManager : MonoBehaviour
     {
         return rules.Discards - discardsPlayed + "";
     }
+
 
     public int GetTarget()
     {
