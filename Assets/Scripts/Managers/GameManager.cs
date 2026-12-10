@@ -20,10 +20,8 @@ public class GameManager : MonoBehaviour
     {
 
         MenuManager.instance.DisableMenus();
-
         ChangeState(new StartBlind(this));
         hasStarted = true;
-
         OnGameStart?.Invoke();
 
     }

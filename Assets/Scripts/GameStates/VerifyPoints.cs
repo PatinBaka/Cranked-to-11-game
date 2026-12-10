@@ -42,10 +42,18 @@ public class VerifyPoints : GameState
 
         Debug.Log("Points achieved " + points);
 
-        if (BlindManager.instance.CanPlayHand())
+        bool achieved = PointManager.instance.TargetAchieved();
+        bool canPlay = BlindManager.instance.CanPlayHand();
+
+        if (achieved || !canPlay && achieved)
+
+            gm.ChangeState(new FinishBlind(gm, achieved));
+
+        else if (canPlay)
             gm.ChangeState(new WaitForPlay(gm));
-        else
-            gm.ChangeState(new FinishPlays(gm));
+        else if (!canPlay && !achieved)
+            gm.ChangeState(new FinishBlind(gm, achieved));
+
 
 
     }

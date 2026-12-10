@@ -5,10 +5,9 @@ public class PointManager : MonoBehaviour
 {
     public static PointManager instance { get; private set; }
     float currPoints;
-    float currTokens;
     float tokens;
-
     float multi;
+
     [SerializeField] private TextMeshProUGUI pointsText;
     [SerializeField] private TextMeshProUGUI multiText;
     [SerializeField] private TextMeshProUGUI tokensText;
@@ -45,14 +44,24 @@ public class PointManager : MonoBehaviour
     {
         currPoints += points;
         pointsText.text = "" + currPoints;
-        multiText.text = "" + newMulti;
-        tokensText.text = "" + newTokens;
+        multiText.text = "" + newMulti + multi;
+        tokensText.text = "" + newTokens + tokens;
 
     }
     public void UnsetPlay()
     {
         multiText.text = "" + multi;
         tokensText.text = "" + tokens;
+
+    }
+
+    public bool TargetAchieved()
+    {
+        if (currPoints < BlindManager.instance.GetTarget())
+            return false;
+        else
+            return true;
+
 
     }
 

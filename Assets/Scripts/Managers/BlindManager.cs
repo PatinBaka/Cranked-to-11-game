@@ -23,7 +23,7 @@ public class BlindManager : MonoBehaviour
         maxRounds = rules.blinds.Length;
         selectedBlind = rules.blinds[round - 1];
         target = selectedBlind.target;
-    
+
         return selectedBlind.BlindName;
     }
 
@@ -39,6 +39,12 @@ public class BlindManager : MonoBehaviour
         if (handsPlayed >= rules.maxPlayHands) return false;
 
         return true;
+    }
+
+    public int GetTarget()
+    {
+
+        return (int)target;
     }
 
 }
