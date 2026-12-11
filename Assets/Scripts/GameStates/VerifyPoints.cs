@@ -47,6 +47,9 @@ public class VerifyPoints : GameState
 
         HudManager.instance.SetPlay(points, mult, tokens);
 
+        gm.CriarValueBox(gm.rules.niquelIcon, "+" + points,
+        HudManager.instance.pointsText.transform);
+
         Debug.Log("Points achieved " + points);
 
 

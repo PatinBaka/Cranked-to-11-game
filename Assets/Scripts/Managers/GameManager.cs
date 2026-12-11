@@ -67,4 +67,10 @@ public class GameManager : MonoBehaviour
 
     }
 
+    public void CriarValueBox(Sprite icon,string text, Transform pos)
+    {
+        BoxValue box = Instantiate(boxValPrefab, pos.position, Quaternion.identity);
+        box.SetLabel(icon, text);
+    }
+
 }

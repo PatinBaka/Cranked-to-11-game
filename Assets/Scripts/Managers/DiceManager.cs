@@ -17,6 +17,7 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
     System.Random rng;
     private int lastDNumber;
     bool canPlay;
+    public bool notWaiting;
 
     void Awake()
     {
@@ -40,8 +41,9 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
     void IPointerClickHandler.OnPointerClick(PointerEventData eventData)
     {
-        if (canPlay)
+        if (canPlay && notWaiting)
         {
+            notWaiting = false;
             ThrowDice();
 
         }
@@ -50,6 +52,7 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
     void ThrowDice()
     {
+
         rb.rotation = Random.rotation;
         rb.AddForce(Vector3.up * force + Random.insideUnitSphere, ForceMode.Impulse);
         rb.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);
@@ -69,7 +72,7 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
         int result = GetTopNumber();
         lastDNumber = result;
         GameManager.instance.ChangeState(new Dealing(GameManager.instance, result));
-
+        
     }
 
     int GetTopNumber()

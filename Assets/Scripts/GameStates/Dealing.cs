@@ -76,7 +76,7 @@ public class Dealing : GameState
     public override void Exit()
     {
         HandManager.instance.SetHand(cardsInHand.ToList());
-
+        
 
     }
 

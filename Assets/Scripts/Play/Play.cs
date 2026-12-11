@@ -43,11 +43,18 @@ public class Play : MonoBehaviour
 
         Vector2 pos = discardManager.transform.position;
         discardManager.Discard(new List<CardView>(cards), false);
+        List<CardView> arrived = new List<CardView>();
 
         if (cards.Count > 0)
-            for (int i = 0; i < cards.Count; i++)
+            while (arrived.Count < cards.Count)
             {
-                cards[i].Move(pos);
+                for (int i = 0; i < cards.Count; i++)
+                {
+                    if (!arrived.Contains(cards[i]))
+                        if (!cards[i].Move(pos))
+                            arrived.Add(cards[i]);
+                }
+                yield return null;
             }
         cards.Clear();
 

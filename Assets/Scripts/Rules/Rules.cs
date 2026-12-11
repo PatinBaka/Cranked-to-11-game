@@ -8,6 +8,7 @@ public class Rules : ScriptableObject
     public int CardsPlay = 4;
     public int Discards = 3;
     public int startMult = 1;
+    public Sprite niquelIcon;
     public Suit[] suits;
     public CardSO[] cardsSO;
     public PlayerData startPlayerData;

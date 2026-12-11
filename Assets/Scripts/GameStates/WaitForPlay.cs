@@ -13,8 +13,10 @@ public class WaitForPlay : GameState
         }
         else
         {
-            gm.EnablePlay(BlindManager.instance.CanPlayHand());
+            bool play = BlindManager.instance.CanPlayHand();
+            gm.EnablePlay(play);
             gm.EnableDiscard(BlindManager.instance.CanDiscard());
+            DiceManager.instance.notWaiting = play;
         }
 
 

@@ -9,7 +9,7 @@ public class HudManager : MonoBehaviour
     BlindManager blindManager;
     public Button playButton;
     public Button discardButton;
-    [SerializeField] private TextMeshProUGUI pointsText;
+    public TextMeshProUGUI pointsText;
     [SerializeField] private TextMeshProUGUI multiText;
     [SerializeField] private TextMeshProUGUI tokensText;
 

@@ -2351,6 +2351,7 @@ MonoBehaviour:
   - {fileID: 440485378}
   - {fileID: 344832195}
   rules: {fileID: 11400000, guid: 0221998ee1179d441a85efbee0725084, type: 2}
+  notWaiting: 0
 --- !u!4 &607958912 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d56271c3e58aa044f9615380cde02c4e, type: 3}
@@ -4730,7 +4731,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0958c09c57f513542bf706c6b7b9c274, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  boxValPrefab: {fileID: 5974665684291861001, guid: 82e860138b0ba3a49b0429bbfa16e7b5, type: 3}
+  boxValPrefab: {fileID: 8151384968032238539, guid: 82e860138b0ba3a49b0429bbfa16e7b5, type: 3}
   rules: {fileID: 11400000, guid: 0221998ee1179d441a85efbee0725084, type: 2}
 --- !u!4 &1348844933
 Transform:

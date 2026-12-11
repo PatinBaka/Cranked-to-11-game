@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 937ae04576d9289439a2777831044b05, type: 3}
   m_Name: Rules
   m_EditorClassIdentifier: Assembly-CSharp::Rules
-  maxCardsGet: 4
-  minCardsGet: 1
+  Numb: 35
+  CardsPlay: 4
+  Discards: 3
   startMult: 1
-  startMoney: 0
-  maxPlays: 10
-  maxPlayHands: 4
+  niquelIcon: {fileID: 9077336122890443368, guid: b2a1a6d84c2c1a64497cf79f9ba9fa19, type: 3}
   suits:
   - {fileID: 11400000, guid: 005a5bf4fd8302a42aac5b8251d84859, type: 2}
   - {fileID: 11400000, guid: e886b450c86d88e47ae8df39b280728b, type: 2}

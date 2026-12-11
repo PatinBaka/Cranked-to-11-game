@@ -13,6 +13,7 @@ public class Discard : GameState
     List<CardView> stoppedOnes = new List<CardView>();
     Vector2 position;
     bool stoped;
+   
 
 
     public override void Enter()
