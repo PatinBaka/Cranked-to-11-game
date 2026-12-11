@@ -41,7 +41,7 @@ public class VerifyPoints : GameState
         int diff = Mathf.Abs(somate - x);
 
         if (diff > tolerance)
-            percent = (float)somate / x;
+            percent = 0.3f;
         else if (somate <= x)
             percent = (float)somate / x;
         else
@@ -49,7 +49,7 @@ public class VerifyPoints : GameState
 
 
         Vector2 pos = PlayManager.instance.selectedPlay.boxPosition.position;
-        gm.CriarValueBox(null, Mathf.RoundToInt(percent * 100) + "", pos);
+        gm.CriarValueBox(null, Mathf.RoundToInt(percent * 100) + "%", pos);
 
         points += Mathf.Round(mult * tokens * percent);
 
