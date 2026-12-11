@@ -20,13 +20,22 @@ public class PointManager : MonoBehaviour
     void OnEnable()
     {
         GameManager.OnGameStart += StartGame;
+        GameManager.OnBlindStart += BlindStarted;
     }
     void OnDisable()
     {
         GameManager.OnGameStart -= StartGame;
+        GameManager.OnBlindStart -= BlindStarted;
     }
     #endregion set
 
+    void BlindStarted(Blind newBlind)
+    {
+
+        currPoints = 0;
+        HudManager.instance.UpdateBlind(newBlind);
+
+    }
 
     public void StartGame()
     {
@@ -47,6 +56,7 @@ public class PointManager : MonoBehaviour
 
 
     }
+
 
 
 }

@@ -36,18 +36,22 @@ public class HudManager : MonoBehaviour
         GameManager.OnBlindStart += UpdateBlind;
         GameManager.OnEnablePlay += EnablePlay;
         GameManager.OnEnableDiscard += EnableDiscard;
+
     }
     void OnDisable()
     {
         GameManager.OnBlindStart -= UpdateBlind;
         GameManager.OnEnablePlay -= EnablePlay;
         GameManager.OnEnableDiscard -= EnableDiscard;
+
     }
 
-    void UpdateBlind(Blind newBlind)
+    public void UpdateBlind(Blind newBlind)
     {
         targetImg.sprite = newBlind.icon;
         targetText.text = newBlind.target.ToString();
+
+        pointsText.text = pointManager.currPoints.ToString();
 
     }
 

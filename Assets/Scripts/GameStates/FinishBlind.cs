@@ -14,9 +14,11 @@ public class FinishBlind : GameState
 
     public override void Enter()
     {
-        if (!achieved) GameManager.instance.ChangeState(new Lose(gm));
-
-        
+        if (!achieved)
+        {
+            gm.ChangeState(new Lose(gm));
+            return;
+        }
         TransitionScreen.instance.StartTransition
         (BlindManager.instance.NextBlind(), duration, fadeIn, () => gm.ChangeState(new Shuffle(gm)));
 
@@ -30,7 +32,7 @@ public class FinishBlind : GameState
 
     public override void Exit()
     {
-        
+
     }
 
 

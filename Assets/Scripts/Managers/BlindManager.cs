@@ -21,6 +21,7 @@ public class BlindManager : MonoBehaviour
     {
 
         handsPlayed = 0;
+        discardsPlayed = 0;
         round = 1;
         maxRounds = rules.blinds.Length;
         selectedBlind = rules.blinds[round - 1];
@@ -33,9 +34,11 @@ public class BlindManager : MonoBehaviour
     public string NextBlind()
     {
         round++;
-        if (round >= maxRounds)
+        if (round > maxRounds)
+        {
             GameManager.instance.ChangeState(new Win(GameManager.instance));
-
+            return null;
+        }
         handsPlayed = 0;
         selectedBlind = rules.blinds[round - 1];
         target = selectedBlind.target;

@@ -25,6 +25,8 @@ public class TransitionScreen : MonoBehaviour
     }
     public void StartTransition(string blindName, float duration, float fadeIn, Action action = null)
     {
+        if (blindName == null) return;
+
         blindText.text = blindName;
 
         fadeRoutine = StartCoroutine(fade(duration, fadeIn, action));
@@ -62,7 +64,7 @@ public class TransitionScreen : MonoBehaviour
         float t3 = duration / 2;
         while (t1 > 0)
         {
-            t3 -= Time.deltaTime;
+            t1 -= Time.deltaTime;
             group.alpha += 1 / fadeIn;
             yield return null;
         }
