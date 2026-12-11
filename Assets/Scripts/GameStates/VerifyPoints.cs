@@ -46,9 +46,9 @@ public class VerifyPoints : GameState
         points += Mathf.Round(mult * tokens * percent);
 
         HudManager.instance.SetPlay(points, mult, tokens);
-
-        gm.CriarValueBox(gm.rules.niquelIcon, "+" + points,
-        HudManager.instance.pointsText.transform);
+        Vector2 toWorld = Camera.main.ScreenToWorldPoint(HudManager.instance.pointsText.transform.position);
+        Vector2 pos = new Vector2(toWorld.x + 2, toWorld.y);
+        gm.CriarValueBox(gm.rules.niquelIcon, "+" + points, pos);
 
         Debug.Log("Points achieved " + points);
 
