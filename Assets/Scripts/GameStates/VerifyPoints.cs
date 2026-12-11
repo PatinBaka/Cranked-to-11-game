@@ -17,6 +17,7 @@ public class VerifyPoints : GameState
     float percent;
     float points;
     int x;
+    int tolerance = 7;
     float duration = 6f;
     float currTime;
     bool hided;
@@ -37,13 +38,18 @@ public class VerifyPoints : GameState
 
         }
 
-        if (somate <= x)
+        int diff = Mathf.Abs(somate - x);
+
+        if (diff > tolerance)
+            percent = (float)somate / x;
+        else if (somate <= x)
             percent = (float)somate / x;
         else
             percent = (float)(2 * x - somate) / x;
 
-        Vector2 pos = Camera.main.ScreenToWorldPoint(PlayManager.instance.selectedPlay.boxPosition.position);
-        gm.CriarValueBox(null, (int)percent + "% -> " + somate, pos);
+
+        Vector2 pos = PlayManager.instance.selectedPlay.boxPosition.position;
+        gm.CriarValueBox(null, Mathf.RoundToInt(percent * 100) + "", pos);
 
         points += Mathf.Round(mult * tokens * percent);
 
