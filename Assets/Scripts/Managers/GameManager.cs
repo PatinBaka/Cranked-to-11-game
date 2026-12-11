@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     public static Action<bool> OnEnablePlay;
     public static Action<bool> OnEnableDiscard;
 
+    [SerializeField] private MenuMain menuMain;
     public BoxValue boxValPrefab;
     public Rules rules;
     bool hasStarted;
@@ -16,6 +17,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+
     }
 
     public void StartGame()
@@ -67,7 +69,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    public void CriarValueBox(Sprite icon,string text, Vector2 pos)
+    public void CriarValueBox(Sprite icon, string text, Vector2 pos)
     {
         BoxValue box = Instantiate(boxValPrefab, pos, Quaternion.identity);
         box.SetLabel(icon, text);

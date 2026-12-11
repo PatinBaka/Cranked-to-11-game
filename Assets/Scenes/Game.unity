@@ -3194,11 +3194,11 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1461851108}
-  - {fileID: 819235907}
   - {fileID: 1789437533}
   - {fileID: 1980127745}
   - {fileID: 2004235276}
+  - {fileID: 819235907}
+  - {fileID: 1461851108}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4731,6 +4731,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0958c09c57f513542bf706c6b7b9c274, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  menuMain: {fileID: 1111939880}
   boxValPrefab: {fileID: 8151384968032238539, guid: 82e860138b0ba3a49b0429bbfa16e7b5, type: 3}
   rules: {fileID: 11400000, guid: 0221998ee1179d441a85efbee0725084, type: 2}
 --- !u!4 &1348844933
@@ -4876,7 +4877,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1461851108
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4897,7 +4898,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 2, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1461851109
 MonoBehaviour:
@@ -4912,7 +4913,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0.4811321, g: 0.4811321, b: 0.4811321, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
