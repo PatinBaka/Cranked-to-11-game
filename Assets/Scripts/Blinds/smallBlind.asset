@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: smallBlind
   m_EditorClassIdentifier: Assembly-CSharp::Blind
   BlindName: Small Blind
-  target: 100
+  icon: {fileID: 3112393769863212263, guid: 87f929770467a3c4e89477f26cb8d744, type: 3}
+  target: 250

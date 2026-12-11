@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance { get; private set; }
     private GameState currState;
     public static Action OnGameStart;
+    public static Action<Blind> OnBlindStart;
     public static Action<bool> OnEnablePlay;
     public static Action<bool> OnEnableDiscard;
 
@@ -22,11 +23,16 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-
+        EnablePlay(false);
         MenuManager.instance.DisableMenus();
         ChangeState(new StartBlind(this));
         hasStarted = true;
         OnGameStart?.Invoke();
+
+    }
+    public void BlindStarted()
+    {
+        OnBlindStart?.Invoke(BlindManager.instance.GetBlind());
 
     }
 

@@ -9,6 +9,7 @@ public class Play : MonoBehaviour
 
     [SerializeField] private CardView cardShow;
     [SerializeField] private RectTransform cardsPoint;
+    public RectTransform boxPosition;
 
     List<CardView> cards = new List<CardView>();
 

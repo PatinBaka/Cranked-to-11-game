@@ -14,6 +14,7 @@ public class LoseManager : MonoBehaviour
 
     void Awake()
     {
+        instance = this;
         butRetry.onClick.AddListener(Retry);
         butLobby.onClick.AddListener(GoToLobby);
 

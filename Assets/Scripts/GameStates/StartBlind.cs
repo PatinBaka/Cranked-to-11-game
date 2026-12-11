@@ -8,6 +8,7 @@ public class StartBlind : GameState
     float duration = 6f;
     public override void Enter()
     {
+        
         TransitionScreen.instance.StartTransition
         (BlindManager.instance.SetUpBlind(), duration, () => gm.ChangeState(new Shuffle(gm)));
 

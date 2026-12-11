@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class BlindManager : MonoBehaviour
@@ -24,6 +25,22 @@ public class BlindManager : MonoBehaviour
         maxRounds = rules.blinds.Length;
         selectedBlind = rules.blinds[round - 1];
         target = selectedBlind.target;
+
+        GameManager.instance.BlindStarted();
+
+        return selectedBlind.BlindName;
+    }
+    public string NextBlind()
+    {
+        round++;
+        if (round >= maxRounds)
+            GameManager.instance.ChangeState(new Win(GameManager.instance));
+
+        handsPlayed = 0;
+        selectedBlind = rules.blinds[round - 1];
+        target = selectedBlind.target;
+
+        GameManager.instance.BlindStarted();
 
         return selectedBlind.BlindName;
     }
@@ -65,10 +82,7 @@ public class BlindManager : MonoBehaviour
     }
 
 
-    public int GetTarget()
-    {
-
-        return (int)target;
-    }
+    public int GetTarget() { return (int)target; }
+    public Blind GetBlind() { return selectedBlind; }
 
 }

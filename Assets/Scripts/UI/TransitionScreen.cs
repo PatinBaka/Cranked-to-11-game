@@ -23,6 +23,12 @@ public class TransitionScreen : MonoBehaviour
 
         fadeRoutine = StartCoroutine(fade(duration, action));
     }
+    public void StartTransition(string blindName, float duration, float fadeIn, Action action = null)
+    {
+        blindText.text = blindName;
+
+        fadeRoutine = StartCoroutine(fade(duration, fadeIn, action));
+    }
 
     IEnumerator fade(float duration, Action action = null)
     {
@@ -32,7 +38,7 @@ public class TransitionScreen : MonoBehaviour
         group.alpha = 1;
         yield return null;
 
-        group.alpha = 1;
+
         while (t1 > 0)
         {
             t1 -= Time.deltaTime;
@@ -44,6 +50,34 @@ public class TransitionScreen : MonoBehaviour
             group.alpha -= 1 / duration / 2;
             yield return null;
         }
+
+        action?.Invoke();
+        fadeRoutine = null;
+
+    }
+    IEnumerator fade(float duration, float fadeIn, Action action = null)
+    {
+        float t1 = fadeIn;
+        float t2 = duration / 2;
+        float t3 = duration / 2;
+        while (t1 > 0)
+        {
+            t3 -= Time.deltaTime;
+            group.alpha += 1 / fadeIn;
+            yield return null;
+        }
+        while (t2 > 0)
+        {
+            t2 -= Time.deltaTime;
+            yield return null;
+        }
+        while (t3 > 0)
+        {
+            t3 -= Time.deltaTime;
+            group.alpha -= 1 / duration / 2;
+            yield return null;
+        }
+        group.alpha = 0;
 
         action?.Invoke();
         fadeRoutine = null;

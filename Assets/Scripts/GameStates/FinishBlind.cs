@@ -9,10 +9,17 @@ public class FinishBlind : GameState
     }
 
     bool achieved;
-    float duration = 6f;
+    float duration = 3f;
+    float fadeIn = 0.6f;
+
     public override void Enter()
     {
+        if (!achieved) GameManager.instance.ChangeState(new Lose(gm));
+
         
+        TransitionScreen.instance.StartTransition
+        (BlindManager.instance.NextBlind(), duration, fadeIn, () => gm.ChangeState(new Shuffle(gm)));
+
 
     }
     public override void Update()
@@ -23,7 +30,7 @@ public class FinishBlind : GameState
 
     public override void Exit()
     {
-
+        
     }
 
 

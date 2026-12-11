@@ -11,8 +11,9 @@ public class BoxValue : MonoBehaviour
 
     public void SetLabel(Sprite icon, string newText, Action action = null)
     {
-        if (icon != null)
-            img.sprite = icon;
+
+        img.sprite = icon;
+        img.enabled = icon != null;
 
         label.text = newText;
         onDestroy = action;

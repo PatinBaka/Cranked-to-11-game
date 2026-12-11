@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Super Blind
   m_EditorClassIdentifier: Assembly-CSharp::Blind
   BlindName: Super Blind
-  target: 2000
+  icon: {fileID: 3112393769863212263, guid: 87f929770467a3c4e89477f26cb8d744, type: 3}
+  target: 2500

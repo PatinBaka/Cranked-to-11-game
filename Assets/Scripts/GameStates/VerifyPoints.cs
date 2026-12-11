@@ -37,17 +37,19 @@ public class VerifyPoints : GameState
 
         }
 
-
         if (somate <= x)
             percent = (float)somate / x;
         else
             percent = (float)(2 * x - somate) / x;
 
+        Vector2 pos = Camera.main.ScreenToWorldPoint(PlayManager.instance.selectedPlay.boxPosition.position);
+        gm.CriarValueBox(null, (int)percent + "% -> " + somate, pos);
+
         points += Mathf.Round(mult * tokens * percent);
 
         HudManager.instance.SetPlay(points, mult, tokens);
         Vector2 toWorld = Camera.main.ScreenToWorldPoint(HudManager.instance.pointsText.transform.position);
-        Vector2 pos = new Vector2(toWorld.x + 2, toWorld.y);
+        pos = new Vector2(toWorld.x + 2, toWorld.y);
         gm.CriarValueBox(gm.rules.niquelIcon, "+" + points, pos);
 
         Debug.Log("Points achieved " + points);

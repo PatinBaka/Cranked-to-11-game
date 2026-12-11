@@ -16,6 +16,9 @@ public class HudManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI handsLeftText;
     [SerializeField] private TextMeshProUGUI discardsText;
 
+    [SerializeField] private Image targetImg;
+    [SerializeField] private TextMeshProUGUI targetText;
+
 
     void Awake()
     {
@@ -30,13 +33,22 @@ public class HudManager : MonoBehaviour
     }
     void OnEnable()
     {
+        GameManager.OnBlindStart += UpdateBlind;
         GameManager.OnEnablePlay += EnablePlay;
         GameManager.OnEnableDiscard += EnableDiscard;
     }
     void OnDisable()
     {
+        GameManager.OnBlindStart -= UpdateBlind;
         GameManager.OnEnablePlay -= EnablePlay;
         GameManager.OnEnableDiscard -= EnableDiscard;
+    }
+
+    void UpdateBlind(Blind newBlind)
+    {
+        targetImg.sprite = newBlind.icon;
+        targetText.text = newBlind.target.ToString();
+
     }
 
     void PlayHand()
