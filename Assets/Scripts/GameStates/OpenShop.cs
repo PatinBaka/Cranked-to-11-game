@@ -7,7 +7,7 @@ public class OpenShop : GameState
 
     public override void Enter()
     {
-        ShopManager.instance.SetPanel(true);
+        ShopManager.instance.OpenShop();
 
     }
     public override void Update()
@@ -18,7 +18,7 @@ public class OpenShop : GameState
 
     public override void Exit()
     {
-        ShopManager.instance.SetPanel(false);
+        ShopManager.instance.CloseShop();
     }
 
 }

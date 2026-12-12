@@ -28,7 +28,7 @@ public class WaitForPlay : GameState
     }
     public override void Exit()
     {
-        Debug.Log("stoping wait for play");
+
         gm.EnablePlay(false);
 
     }

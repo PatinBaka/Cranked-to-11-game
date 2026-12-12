@@ -31,6 +31,7 @@ public class ShopManager : MonoBehaviour
     }
     void OnEnable()
     {
+
         GameManager.OnGameStart += SetPlData;
     }
     void OnDisable()
@@ -58,11 +59,18 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-    void OpenShop()
+    public void OpenShop()
     {
         BindUpgrades();
         SetUpgrades();
+        panel.SetActive(true);
         EnableInteract(true);
+
+    }
+    public void CloseShop()
+    {
+        panel.SetActive(false);
+        EnableInteract(false);
 
     }
 
@@ -92,9 +100,4 @@ public class ShopManager : MonoBehaviour
 
     }
 
-    public void SetPanel(bool enable)
-    {
-        panel.SetActive(enable);
-
-    }
 }

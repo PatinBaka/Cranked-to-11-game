@@ -8,19 +8,9 @@ public class Upgrade : ScriptableObject
     public int value;
     public Sprite icon;
     public UpgSkill skill;
-    public SuitName suitN;
+    public Suit suit;
 
 }
 
-public enum SuitName
-{
-    None,
-    All,
-    Clubs,
-    Hearts,
-    Spades,
-    Diamonds
 
-
-}
 

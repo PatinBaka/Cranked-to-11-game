@@ -69,7 +69,7 @@ public class DeckGenerator : MonoBehaviour
     public List<CardView> GetDeck()
     {
 
-        return spawnedCards;
+        return new List<CardView>(spawnedCards);
 
     }
 

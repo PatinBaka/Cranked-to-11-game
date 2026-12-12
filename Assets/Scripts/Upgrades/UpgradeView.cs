@@ -34,27 +34,13 @@ public class UpgradeView : MonoBehaviour
     {
         rarity = newRar;
         upgrade = newUpg;
-        value = Mathf.Round((float)upgrade.value * rarity.percent);
+        value = Mathf.Round((float)upgrade.value * rarity.percent / 100f);
 
 
         iconImg.sprite = upgrade.icon;
-        switch (upgrade.suitN)
-        {
-            case SuitName.Clubs:
-                iconImg.color = GameManager.instance.rules.suits[0].color;
-                break;
-            case SuitName.Hearts:
-                iconImg.color = GameManager.instance.rules.suits[1].color;
-                break;
-            case SuitName.Spades:
-                iconImg.color = GameManager.instance.rules.suits[2].color;
-                break;
-            case SuitName.Diamonds:
-                iconImg.color = GameManager.instance.rules.suits[3].color;
-                break;
-            case SuitName.None:
-                break;
-        }
+        if (upgrade.suit != null)
+            iconImg.color = upgrade.suit.color;
+
 
 
         backImg.color = rarity.color;

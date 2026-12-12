@@ -9,17 +9,13 @@ public class Shuffle : GameState
 
     public override void Enter()
     {
-        Debug.Log("Shuffling");
+
         deck = ShuffleCards(DeckGenerator.instance.GetDeck());
 
         gm.ChangeState(new WaitForPlay(gm));
 
     }
-    public override void Update()
-    {
-        //animation
 
-    }
     public override void Exit()
     {
         HandManager.instance.SetDeck(deck);
