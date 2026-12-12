@@ -16,4 +16,4 @@ MonoBehaviour:
   value: 4
   icon: {fileID: -1190397451188604958, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
   skill: {fileID: 11400000, guid: 567804b073a53cd458dadf3fc42ed478, type: 2}
-  suitN: 3
+  suit: {fileID: 11400000, guid: d4fa168094caa6b49a9a0d9c0c34be2b, type: 2}
