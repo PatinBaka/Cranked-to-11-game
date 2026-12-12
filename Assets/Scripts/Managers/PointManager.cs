@@ -41,9 +41,9 @@ public class PointManager : MonoBehaviour
     {
         currPoints = 0;
 
-        tokens = rules.playterData.tokens;
+        tokens = GameManager.instance.playerData.tokens;
 
-        multi = rules.playterData.multiplier;
+        multi = GameManager.instance.playerData.multiplier;
     }
 
 

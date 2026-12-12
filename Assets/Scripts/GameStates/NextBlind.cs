@@ -7,7 +7,7 @@ public class NextBlind : GameState
 
     public override void Enter()
     {
-        GameManager.instance.ChangeState(new StartBlind(gm));
+        
 
     }
     public override void Update()

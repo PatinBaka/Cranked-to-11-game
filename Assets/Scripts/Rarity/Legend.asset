@@ -9,8 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7bfd20e9752d8b4d8ba0307e5de72ad, type: 3}
-  m_Name: Player
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerData
-  multiplier: 1
-  suitsData: []
+  m_Script: {fileID: 11500000, guid: 1964f289ed92ce84a877fe01615eea0f, type: 3}
+  m_Name: Legend
+  m_EditorClassIdentifier: Assembly-CSharp::Rarity
+  Name: Legend
+  color: {r: 1.4745098, g: 0.5016398, b: 0.15686274, a: 0}
+  percent: 100

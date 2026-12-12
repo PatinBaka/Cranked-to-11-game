@@ -41,6 +41,7 @@ public class DeckGenerator : MonoBehaviour
             {
 
                 Card card = new Card();
+                card.suitPositions = cardsSO[i].suitPositions;
                 card.simbol = cardsSO[i].simbol;
                 card.value = cardsSO[i].value;
                 card.suit = suits[x];

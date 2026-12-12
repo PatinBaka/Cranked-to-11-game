@@ -20,7 +20,7 @@ public class FinishBlind : GameState
             return;
         }
         TransitionScreen.instance.StartTransition
-        (BlindManager.instance.NextBlind(), duration, fadeIn, () => gm.ChangeState(new Shuffle(gm)));
+        (BlindManager.instance.NextBlind(), duration, fadeIn, () => gm.ChangeState(new OpenShop(gm)));
 
 
     }

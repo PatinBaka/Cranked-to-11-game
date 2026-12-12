@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   simbol: A
   value: 1
+  suitPositions: 00000000i

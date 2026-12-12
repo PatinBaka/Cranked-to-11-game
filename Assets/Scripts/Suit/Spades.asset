@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Suit
   SuitName: Spades
   multi: 1
-  sprite: {fileID: 6752047621896947999, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
+  sprite: {fileID: -1190397451188604958, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
   color: {r: 0.0049019605, g: 0.0053859157, b: 0.118137255, a: 1}

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Suit
   SuitName: Diamonds
   multi: 1
-  sprite: {fileID: -1999487354857506170, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
+  sprite: {fileID: -6412103427583218738, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
   color: {r: 0.9433962, g: 0.04004982, b: 0.04004982, a: 1}

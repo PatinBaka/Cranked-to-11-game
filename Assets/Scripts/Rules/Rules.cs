@@ -12,7 +12,9 @@ public class Rules : ScriptableObject
     public Suit[] suits;
     public CardSO[] cardsSO;
     public PlayerData startPlayerData;
-    public PlayerData playterData;
     public Blind[] blinds;
+    public Rarity[] rarities;
+    public Upgrade[] upgrades;
+
 
 }

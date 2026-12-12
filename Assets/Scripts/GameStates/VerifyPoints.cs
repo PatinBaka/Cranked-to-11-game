@@ -28,8 +28,8 @@ public class VerifyPoints : GameState
         x = gm.rules.Numb;
 
         int somate = 0;
-        float mult = gm.rules.playterData.multiplier;
-        float tokens = gm.rules.playterData.tokens;
+        float mult = gm.playerData.multiplier;
+        float tokens = gm.playerData.tokens;
 
         for (int i = 0; i < cards.Count; i++)
         {

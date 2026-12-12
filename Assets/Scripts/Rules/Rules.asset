@@ -34,7 +34,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c65f7e165513b934ca4080b8c58304f7, type: 2}
   - {fileID: 11400000, guid: 1fd86adf4524a614c9d5de68b60967d5, type: 2}
   startPlayerData: {fileID: 11400000, guid: ddf9f16a93b80e847b91ec87a6d1adb3, type: 2}
-  playterData: {fileID: 11400000, guid: 3984b166332bf504baeea3c655af890c, type: 2}
   blinds:
   - {fileID: 11400000, guid: db82c244b11baf04296534d2ee6a2b01, type: 2}
   - {fileID: 11400000, guid: b2efbc18d39a49a45ab33ca90010fc74, type: 2}
@@ -42,3 +41,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d81dd59de5f36084ba9d05e9218e3d0c, type: 2}
   - {fileID: 11400000, guid: 4242ab33824ac1748bc173224cc85d6b, type: 2}
   - {fileID: 11400000, guid: fba3b1573d5de8749a162161ace4747d, type: 2}
+  rarities:
+  - {fileID: 11400000, guid: 6b74303ab38da2c439385c1382cc7108, type: 2}
+  - {fileID: 11400000, guid: 2a68879e467b58d4e802b5f6e6d32514, type: 2}
+  - {fileID: 11400000, guid: bade20821c35afd479fcf9e3950ea15d, type: 2}
+  - {fileID: 11400000, guid: 6672ef20fc1d9a7409f764e6400affe3, type: 2}
+  - {fileID: 11400000, guid: efa1125459e06b54ea69177abb881d61, type: 2}
+  - {fileID: 11400000, guid: ec2492872c65fc648a3b07ec4b7d1af8, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: db1d73846fb2cd240a8d6cb1c2d73ba4, type: 2}
+  - {fileID: 11400000, guid: 5dcf250bd2a89c947bc6b08583dfc21d, type: 2}
+  - {fileID: 11400000, guid: 377e7df6b7e81304bb2dd95936d4d6bb, type: 2}
+  - {fileID: 11400000, guid: 8d96b92b84675414e93a1f0979ef8bda, type: 2}
+  - {fileID: 11400000, guid: e7be0988a6197c5419d6ed3366acb1c1, type: 2}
+  - {fileID: 11400000, guid: b49a996a97c6e4e4f910804526533499, type: 2}

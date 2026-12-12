@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private MenuMain menuMain;
     public BoxValue boxValPrefab;
     public Rules rules;
+    public PlayerData playerData;
     bool hasStarted;
 
     void Awake()
@@ -23,6 +24,9 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        if (playerData != null) Destroy(playerData);
+        playerData = Instantiate(rules.startPlayerData);
+
         EnablePlay(false);
         MenuManager.instance.DisableMenus();
         ChangeState(new StartBlind(this));
