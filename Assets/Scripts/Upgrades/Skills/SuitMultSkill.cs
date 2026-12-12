@@ -6,7 +6,7 @@ public class SuitMultSkill : UpgSkill
     public override void DoUpgrade(UpgradeView view, PlayerData plData)
     {
         Suit suit = view.upgrade.suit;
-        suit.multi += view.upgrade.value;
+        plData.SuitMults[suit] += view.value;
 
 
     }

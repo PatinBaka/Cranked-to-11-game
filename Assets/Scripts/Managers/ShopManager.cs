@@ -55,7 +55,7 @@ public class ShopManager : MonoBehaviour
     {
         for (int i = 0; i < bindedUpgrades.Count; i++)
         {
-            bindedUpgrades[i].EnableSelect(false);
+            bindedUpgrades[i].EnableSelect(enable);
         }
     }
 

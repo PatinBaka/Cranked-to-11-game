@@ -40,6 +40,7 @@ public class BlindManager : MonoBehaviour
             return null;
         }
         handsPlayed = 0;
+        discardsPlayed = 0;
         selectedBlind = rules.blinds[round - 1];
         target = selectedBlind.target;
 

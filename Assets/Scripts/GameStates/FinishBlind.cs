@@ -19,8 +19,11 @@ public class FinishBlind : GameState
             gm.ChangeState(new Lose(gm));
             return;
         }
-        TransitionScreen.instance.StartTransition
-        (BlindManager.instance.NextBlind(), duration, fadeIn, () => gm.ChangeState(new OpenShop(gm)));
+        string name = BlindManager.instance.NextBlind();
+
+        if (name == null) return;
+        TransitionScreen.instance.StartTransition(
+            name, duration, fadeIn, () => gm.ChangeState(new OpenShop(gm)));
 
 
     }
