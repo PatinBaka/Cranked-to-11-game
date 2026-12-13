@@ -28,8 +28,8 @@ public class WaitForPlay : GameState
     }
     public override void Exit()
     {
-
         gm.EnablePlay(false);
+        gm.EnableDiscard(false);
 
     }
 

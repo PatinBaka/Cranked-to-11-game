@@ -31,10 +31,12 @@ public class DeckGenerator : MonoBehaviour
 
     void Generate()
     {
+        Clean();
+
         //Creating Cards
         for (int i = 0; i < cardsSO.Count; i++)
         {
-            if (cardsSO[i] == null) return;
+            if (cardsSO[i] == null) continue;
 
 
             for (int x = 0; x < suits.Count; x++)
@@ -63,6 +65,15 @@ public class DeckGenerator : MonoBehaviour
 
         }
 
+
+    }
+    void Clean()
+    {
+        for (int i = 0; i < spawnedCards.Count; i++)
+            Destroy(spawnedCards[i]);
+
+        createdCards.Clear();
+        spawnedCards.Clear();
 
     }
 

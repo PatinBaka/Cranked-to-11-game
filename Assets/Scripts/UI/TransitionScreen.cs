@@ -51,7 +51,7 @@ public class TransitionScreen : MonoBehaviour
         while (t2 > 0)
         {
             t2 -= Time.deltaTime;
-            group.alpha -= 1 / duration / 2;
+            group.alpha -= Time.deltaTime / (duration / 2);
             yield return null;
         }
 
@@ -67,7 +67,7 @@ public class TransitionScreen : MonoBehaviour
         while (t1 > 0)
         {
             t1 -= Time.deltaTime;
-            group.alpha += 1 / fadeIn;
+            group.alpha += Time.deltaTime / fadeIn;
             yield return null;
         }
         while (t2 > 0)
@@ -78,7 +78,7 @@ public class TransitionScreen : MonoBehaviour
         while (t3 > 0)
         {
             t3 -= Time.deltaTime;
-            group.alpha -= 1 / duration / 2;
+            group.alpha -= Time.deltaTime / (duration / 2); ;
             yield return null;
         }
         group.alpha = 0;

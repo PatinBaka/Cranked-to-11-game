@@ -96,7 +96,8 @@ public class GameManager : MonoBehaviour
             currState.Exit();
 
         currState = newState;
-        currState.Enter();
+        if (newState != null)
+            currState.Enter();
 
     }
 

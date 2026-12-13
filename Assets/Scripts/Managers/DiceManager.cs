@@ -54,7 +54,8 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
     void ThrowDice()
     {
-
+        GameManager.instance.EnablePlay(false);
+        GameManager.instance.EnableDiscard(false);
         rb.rotation = Random.rotation;
         rb.AddForce(Vector3.up * force + Random.insideUnitSphere, ForceMode.Impulse);
         rb.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);

@@ -25,7 +25,7 @@ public class Shuffle : GameState
 
     List<CardView> ShuffleCards(List<CardView> cards)
     {
-        rng = new System.Random(Random.Range(0, 100));
+        rng = new System.Random(Random.Range(0, 10000));
 
         int x = rng.Next(0, cards.Count);
 
