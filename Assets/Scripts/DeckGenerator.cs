@@ -70,7 +70,7 @@ public class DeckGenerator : MonoBehaviour
     void Clean()
     {
         for (int i = 0; i < spawnedCards.Count; i++)
-            Destroy(spawnedCards[i]);
+            Destroy(spawnedCards[i].gameObject);
 
         createdCards.Clear();
         spawnedCards.Clear();

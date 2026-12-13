@@ -41,8 +41,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2efbc18d39a49a45ab33ca90010fc74, type: 2}
   - {fileID: 11400000, guid: 493f9b137b1bfe64a8b0031cfdf48b9a, type: 2}
   - {fileID: 11400000, guid: d81dd59de5f36084ba9d05e9218e3d0c, type: 2}
-  - {fileID: 11400000, guid: 4242ab33824ac1748bc173224cc85d6b, type: 2}
   - {fileID: 11400000, guid: fba3b1573d5de8749a162161ace4747d, type: 2}
+  - {fileID: 11400000, guid: 4242ab33824ac1748bc173224cc85d6b, type: 2}
   rarities:
   - {fileID: 11400000, guid: 6b74303ab38da2c439385c1382cc7108, type: 2}
   - {fileID: 11400000, guid: 2a68879e467b58d4e802b5f6e6d32514, type: 2}
