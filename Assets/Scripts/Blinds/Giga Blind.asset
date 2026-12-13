@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Blind
   BlindName: Giga Blind
   icon: {fileID: 3112393769863212263, guid: 87f929770467a3c4e89477f26cb8d744, type: 3}
-  target: 3500
+  target: 4000
