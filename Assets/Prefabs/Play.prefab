@@ -153,8 +153,16 @@ PrefabInstance:
       value: Card
       objectReference: {fileID: 0}
     - target: {fileID: 5178604121968557467, guid: 928adcf32b4402f46919024d17102ef9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5178604121968557467, guid: 928adcf32b4402f46919024d17102ef9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 5178604121968557467, guid: 928adcf32b4402f46919024d17102ef9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.02
+      value: -66.7
       objectReference: {fileID: 0}
     - target: {fileID: 5178604121968557467, guid: 928adcf32b4402f46919024d17102ef9, type: 3}
       propertyPath: m_LocalPosition.y

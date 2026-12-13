@@ -76,8 +76,8 @@ public class Play : MonoBehaviour
     {
         cards = newCards;
 
-        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)cardsPoint.parent.parent);
-        Vector3 wPos = cardsPoint.position;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(cardsPoint);
+        Vector2 wPos = cardsPoint.position;
 
         List<Vector2> newPositions = new List<Vector2>();
 
