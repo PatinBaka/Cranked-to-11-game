@@ -62,7 +62,7 @@ public class VerifyPoints : GameState
             percent = (float)(2 * x - somate) / x;
 
         percent = Mathf.Max(0, percent);
-        points += Mathf.Round(mult * tokens * percent);
+        points += Mathf.Round(mult * tokens * percent * gm.playerData.basePercent / 100f);
 
         Vector2 basePos = PlayManager.instance.selectedPlay.boxPosition.position;
         Vector2 pos = new Vector2(basePos.x, basePos.y + 4);

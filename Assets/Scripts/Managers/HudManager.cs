@@ -92,14 +92,12 @@ public class HudManager : MonoBehaviour
 
     public void SetPlay(float points, float newMulti, float newTokens, float perc, bool enableFire = false)
     {
-        float sMult = newMulti + pointManager.multi;
-        float sTokens = newTokens + pointManager.tokens;
         percentText.text = perc + "%";
         fire.SetActive(enableFire);
         pointManager.currPoints += points;
         pointsText.text = pointManager.currPoints.ToString();
-        multiText.text = sMult.ToString();
-        tokensText.text = sTokens.ToString();
+        multiText.text = newMulti.ToString();
+        tokensText.text = newTokens.ToString();
 
 
     }
@@ -107,8 +105,8 @@ public class HudManager : MonoBehaviour
     {
         percentText.text = "-";
         fire.SetActive(false);
-        multiText.text = "" + pointManager.multi;
-        tokensText.text = "" + pointManager.tokens;
+        multiText.text = "" + GameManager.instance.playerData.multiplier;
+        tokensText.text = "" + GameManager.instance.playerData.tokens;
 
 
     }

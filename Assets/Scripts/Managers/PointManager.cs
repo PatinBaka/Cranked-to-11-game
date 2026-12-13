@@ -5,8 +5,6 @@ public class PointManager : MonoBehaviour
 {
     public static PointManager instance { get; private set; }
     public float currPoints;
-    public float tokens;
-    public float multi;
     public int Numb;
 
     public Rules rules;
@@ -31,7 +29,7 @@ public class PointManager : MonoBehaviour
 
     void BlindStarted(Blind newBlind)
     {
-        Numb = Random.Range(rules.NumbMin, rules.NumbMax);
+        Numb = Random.Range(rules.NumbMin, rules.NumbMax + 1);
         currPoints = 0;
         HudManager.instance.UpdateBlind(newBlind);
 
@@ -41,9 +39,6 @@ public class PointManager : MonoBehaviour
     {
         currPoints = 0;
 
-        tokens = GameManager.instance.playerData.tokens;
-
-        multi = GameManager.instance.playerData.multiplier;
     }
 
 

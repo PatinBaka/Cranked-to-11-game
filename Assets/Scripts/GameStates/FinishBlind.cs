@@ -19,13 +19,14 @@ public class FinishBlind : GameState
             gm.ChangeState(new Lose(gm));
             return;
         }
+
+        int left = BlindManager.instance.GetHandsLeftNumb();
         Blind blind = BlindManager.instance.NextBlind();
+        if (blind == null) return;
         string name = blind.BlindName;
         Sprite sprite = blind.icon;
 
-        if (name == null) return;
-
-        gm.playerData.basePercent += (float)2 * BlindManager.instance.GetHandsLeftNumb();
+        gm.playerData.basePercent += (float)2 * left;
         TransitionScreen.instance.StartTransition(
             name, sprite, duration, fadeIn, () => gm.ChangeState(new OpenShop(gm)));
 
