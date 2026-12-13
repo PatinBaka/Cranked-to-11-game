@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Common
   m_EditorClassIdentifier: Assembly-CSharp::Rarity
   Name: Common
-  color: {r: 0.3160377, g: 0.3160377, b: 0.3160377, a: 0}
+  color: {r: 0.3160377, g: 0.3160377, b: 0.3160377, a: 1}
   percent: 20

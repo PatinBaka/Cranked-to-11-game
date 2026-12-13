@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdaad6fad55bda94dbf2fe89c9c2929c, type: 3}
   m_Name: ClubsMult
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
-  Name: Upgrade Clubs
-  value: 4
-  icon: {fileID: -1190397451188604958, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
+  Name: Upgrade Clubs  Mult
+  value: 6
+  icon: {fileID: -569050395035213895, guid: e691435e37b57c740b3758450f0a4ea5, type: 3}
   skill: {fileID: 11400000, guid: 567804b073a53cd458dadf3fc42ed478, type: 2}
   suit: {fileID: 11400000, guid: 76ed36602ab666d49875da67bd54774c, type: 2}

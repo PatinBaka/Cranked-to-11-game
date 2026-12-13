@@ -13,7 +13,7 @@ public class Discard : GameState
     List<CardView> stoppedOnes = new List<CardView>();
     Vector2 position;
     bool stoped;
-   
+
 
 
     public override void Enter()
@@ -22,7 +22,7 @@ public class Discard : GameState
         DiscardManager.instance.Discard(cards, true);
         position = DiscardManager.instance.transform.position;
         movingOnes = cards;
-        HudManager.instance.SetPlay(0, 0, 0);
+        HudManager.instance.SetPlay(0, 0, 0, 0);
     }
     public override void Update()
     {

@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 937ae04576d9289439a2777831044b05, type: 3}
   m_Name: Rules
   m_EditorClassIdentifier: Assembly-CSharp::Rules
-  Numb: 35
+  NumbMax: 35
+  NumbMin: 21
   CardsPlay: 4
   Discards: 3
   startMult: 1
@@ -34,6 +35,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c65f7e165513b934ca4080b8c58304f7, type: 2}
   - {fileID: 11400000, guid: 1fd86adf4524a614c9d5de68b60967d5, type: 2}
   startPlayerData: {fileID: 11400000, guid: ddf9f16a93b80e847b91ec87a6d1adb3, type: 2}
+  audioData: {fileID: 11400000, guid: 09063373f302dc440b989d1f71602b95, type: 2}
   blinds:
   - {fileID: 11400000, guid: db82c244b11baf04296534d2ee6a2b01, type: 2}
   - {fileID: 11400000, guid: b2efbc18d39a49a45ab33ca90010fc74, type: 2}

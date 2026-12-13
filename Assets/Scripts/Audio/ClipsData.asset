@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3163ec49dc6887d4fb3ad12040acab80, type: 3}
+  m_Name: ClipsData
+  m_EditorClassIdentifier: Assembly-CSharp::AudioData
+  shuffle:
+  - {fileID: 8300000, guid: e0d4b8da85220e840a56f570488f2703, type: 3}
+  - {fileID: 8300000, guid: e5b60975640a6f14dbdbe6149cb5c9de, type: 3}
+  deal:
+  - {fileID: 8300000, guid: e3d7e18f0616d714fa22aa551858f6e9, type: 3}
+  - {fileID: 8300000, guid: 8ef0336887ea20341bd75d47b47d2a6a, type: 3}
+  - {fileID: 8300000, guid: 45338f80e8713b046978976acfa26e2e, type: 3}
+  click:
+  - {fileID: 8300000, guid: c88d00753b61ca045b809be74973a024, type: 3}
+  - {fileID: 8300000, guid: 02224120fd3f4504db23bb095d6f9f73, type: 3}
+  clickGame:
+  - {fileID: 8300000, guid: e52ea7df7ecfc0b489b91b1de436700c, type: 3}
+  - {fileID: 8300000, guid: 18837ce34d6ce834ba68aba8ff123512, type: 3}
+  open:
+  - {fileID: 8300000, guid: c310ef8f96a49fa4cbad93e91eafdd87, type: 3}
+  niquel:
+  - {fileID: 8300000, guid: c310ef8f96a49fa4cbad93e91eafdd87, type: 3}
+  - {fileID: 8300000, guid: 88d94f4902c353e4395c65785a13830d, type: 3}
+  mult:
+  - {fileID: 8300000, guid: f9358c72c2d16c548996d626e84a52b4, type: 3}
+  points:
+  - {fileID: 8300000, guid: 97f589f5b495f844cabe05c4fb321ae2, type: 3}
+  dice:
+  - {fileID: 8300000, guid: 0299b423f350a074f89048a67af91413, type: 3}
+  - {fileID: 8300000, guid: 18a51145e94d04e4c8bed0d5a811b06d, type: 3}
+  - {fileID: 8300000, guid: f511ef53a72bb0c4b9f7482d72c51c12, type: 3}
+  - {fileID: 8300000, guid: 3f80fe5ca6f14e44c80ced1a788e0757, type: 3}
+  diceHit:
+  - {fileID: 8300000, guid: 1cd57a1fa494f254b99bce2f986f93fc, type: 3}
+  - {fileID: 8300000, guid: b9726fe8124f1194fb14e8d1a19ae7e6, type: 3}
+  diceEnd:
+  - {fileID: 8300000, guid: eebb05295c34f3744bc3006d4eeddbee, type: 3}
+  nextBlind:
+  - {fileID: 8300000, guid: 7f3e112b9171cc94f868f9014b460267, type: 3}

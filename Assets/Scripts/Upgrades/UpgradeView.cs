@@ -36,16 +36,14 @@ public class UpgradeView : MonoBehaviour
         upgrade = newUpg;
         value = Mathf.Round((float)upgrade.value * rarity.percent / 100f);
 
-
         iconImg.sprite = upgrade.icon;
         if (upgrade.suit != null)
             iconImg.color = upgrade.suit.color;
 
 
-
         backImg.color = rarity.color;
 
-        nameText.text = rarity.Name;
+        nameText.text = upgrade.Name;
         descript.text = "Amount = " + value;
 
     }

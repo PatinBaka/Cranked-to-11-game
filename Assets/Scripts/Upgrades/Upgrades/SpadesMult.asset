@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdaad6fad55bda94dbf2fe89c9c2929c, type: 3}
   m_Name: SpadesMult
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
-  Name: Upgrade Spades
-  value: 4
-  icon: {fileID: -1190397451188604958, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
+  Name: Upgrade Spades  Mult
+  value: 6
+  icon: {fileID: 1635634173187312266, guid: d101a6be685a6454fa368ee5b4d2a722, type: 3}
   skill: {fileID: 11400000, guid: 567804b073a53cd458dadf3fc42ed478, type: 2}
   suit: {fileID: 11400000, guid: e886b450c86d88e47ae8df39b280728b, type: 2}

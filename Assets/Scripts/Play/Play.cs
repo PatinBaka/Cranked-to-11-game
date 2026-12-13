@@ -61,7 +61,7 @@ public class Play : MonoBehaviour
 
         Card card = new Card();
         card.suit = newSuit;
-        card.simbol = PlayManager.instance.rules.Numb + "";
+        card.simbol = PointManager.instance.Numb + "";
         card.value = 0;
 
         cardShow.SetCard(card);

@@ -2,13 +2,14 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TransitionScreen : MonoBehaviour
 {
     public static TransitionScreen instance { get; private set; }
     [SerializeField] private CanvasGroup group;
     [SerializeField] private TextMeshProUGUI blindText;
-    [SerializeField] private Sprite blindIcon;
+    [SerializeField] private Image blindIcon;
 
     Coroutine fadeRoutine;
 
@@ -17,18 +18,19 @@ public class TransitionScreen : MonoBehaviour
         instance = this;
     }
 
-    public void StartTransition(string blindName, float duration, Action action = null)
+    public void StartTransition(string blindName, Sprite sprite, float duration, Action action = null)
     {
         blindText.text = blindName;
+        blindIcon.sprite = sprite;
 
         fadeRoutine = StartCoroutine(fade(duration, action));
     }
-    public void StartTransition(string blindName, float duration, float fadeIn, Action action = null)
+    public void StartTransition(string blindName, Sprite sprite, float duration, float fadeIn, Action action = null)
     {
         if (blindName == null) return;
 
         blindText.text = blindName;
-
+        blindIcon.sprite = sprite;
         fadeRoutine = StartCoroutine(fade(duration, fadeIn, action));
     }
 

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
   Name: Upgrade Token
   value: 30
-  icon: {fileID: 2525527795629182329, guid: 03a800508cb46d34ea9432fd73564147, type: 3}
+  icon: {fileID: 4831789102994839197, guid: a9eebc7058a6ddc41a7a9055b7dbf295, type: 3}
   skill: {fileID: 11400000, guid: 31d6b6169283a984dbddf1b534b9622f, type: 2}
   suit: {fileID: 0}

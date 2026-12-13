@@ -10,6 +10,8 @@ public class HudManager : MonoBehaviour
     public Button playButton;
     public Button discardButton;
     public TextMeshProUGUI pointsText;
+    [SerializeField] private TextMeshProUGUI percentText;
+    [SerializeField] private GameObject fire;
     [SerializeField] private TextMeshProUGUI multiText;
     [SerializeField] private TextMeshProUGUI tokensText;
 
@@ -48,6 +50,7 @@ public class HudManager : MonoBehaviour
 
     public void UpdateBlind(Blind newBlind)
     {
+        UnsetPlay();
         targetImg.sprite = newBlind.icon;
         targetText.text = newBlind.target.ToString();
 
@@ -87,10 +90,12 @@ public class HudManager : MonoBehaviour
 
     }
 
-    public void SetPlay(float points, float newMulti, float newTokens)
+    public void SetPlay(float points, float newMulti, float newTokens, float perc, bool enableFire = false)
     {
         float sMult = newMulti + pointManager.multi;
         float sTokens = newTokens + pointManager.tokens;
+        percentText.text = perc + "%";
+        fire.SetActive(enableFire);
         pointManager.currPoints += points;
         pointsText.text = pointManager.currPoints.ToString();
         multiText.text = sMult.ToString();
@@ -100,6 +105,8 @@ public class HudManager : MonoBehaviour
     }
     public void UnsetPlay()
     {
+        percentText.text = "-";
+        fire.SetActive(false);
         multiText.text = "" + pointManager.multi;
         tokensText.text = "" + pointManager.tokens;
 

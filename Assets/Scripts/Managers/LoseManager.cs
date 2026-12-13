@@ -20,6 +20,21 @@ public class LoseManager : MonoBehaviour
 
     }
 
+    void OnEnable()
+    {
+        GameManager.OnBlindStart += updateRound;
+    }
+    void OnDisable()
+    {
+        GameManager.OnBlindStart -= updateRound;
+    }
+
+    void updateRound(Blind blind)
+    {
+        textRounds.text = "Round: " + BlindManager.instance.IndexOfBlind(blind);
+
+    }
+
     public void SetPanel(bool enable)
     {
         panel.SetActive(enable);

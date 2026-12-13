@@ -7,7 +7,7 @@ public class PointManager : MonoBehaviour
     public float currPoints;
     public float tokens;
     public float multi;
-
+    public int Numb;
 
     public Rules rules;
 
@@ -31,7 +31,7 @@ public class PointManager : MonoBehaviour
 
     void BlindStarted(Blind newBlind)
     {
-
+        Numb = Random.Range(rules.NumbMin, rules.NumbMax);
         currPoints = 0;
         HudManager.instance.UpdateBlind(newBlind);
 

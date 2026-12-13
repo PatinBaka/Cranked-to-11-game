@@ -51,6 +51,9 @@ public class Dealing : GameState
 
         Debug.Log("cards in hand: " + cardsInHand.Count);
 
+        AudioClip clip = gm.rules.audioData.deal[Random.Range(0, gm.rules.audioData.deal.Length)];
+        for (int i = 0; i < cardsInHand.Count; i++)
+            SFXManager.instance.PlaySound(0.05f * i, clip, 1f);
     }
     public override void Update() { }
     public override void FixedUpdate()
@@ -76,7 +79,7 @@ public class Dealing : GameState
     public override void Exit()
     {
         HandManager.instance.SetHand(cardsInHand.ToList());
-        
+
 
     }
 

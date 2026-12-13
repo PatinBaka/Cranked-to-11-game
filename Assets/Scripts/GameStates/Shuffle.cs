@@ -9,7 +9,8 @@ public class Shuffle : GameState
 
     public override void Enter()
     {
-
+        AudioClip clip = gm.rules.audioData.shuffle[Random.Range(0, gm.rules.audioData.shuffle.Length)];
+        SFXManager.instance.PlaySound(clip, 1f);
         deck = ShuffleCards(DeckGenerator.instance.GetDeck());
 
         gm.ChangeState(new WaitForPlay(gm));

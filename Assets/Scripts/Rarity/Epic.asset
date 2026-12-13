@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Epic
   m_EditorClassIdentifier: Assembly-CSharp::Rarity
   Name: Epic
-  color: {r: 0.14602187, g: 0.039215684, b: 0.36862746, a: 0}
-  percent: 75
+  color: {r: 0.14602187, g: 0.039215684, b: 0.36862746, a: 1}
+  percent: 80

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdaad6fad55bda94dbf2fe89c9c2929c, type: 3}
   m_Name: HeartsMult
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
-  Name: Upgrade Hearts
-  value: 4
-  icon: {fileID: -1190397451188604958, guid: d723cadc122af454fa788c35734ff1b6, type: 3}
+  Name: Upgrade Hearts  Mult
+  value: 6
+  icon: {fileID: -2673957046437193038, guid: ee324fd0a015d054594c680942b4aa1d, type: 3}
   skill: {fileID: 11400000, guid: 567804b073a53cd458dadf3fc42ed478, type: 2}
   suit: {fileID: 11400000, guid: d4fa168094caa6b49a9a0d9c0c34be2b, type: 2}

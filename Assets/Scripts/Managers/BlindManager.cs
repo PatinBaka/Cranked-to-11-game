@@ -17,7 +17,7 @@ public class BlindManager : MonoBehaviour
         instance = this;
     }
 
-    public string SetUpBlind()
+    public Blind SetUpBlind()
     {
 
         handsPlayed = 0;
@@ -29,9 +29,9 @@ public class BlindManager : MonoBehaviour
 
         GameManager.instance.BlindStarted();
 
-        return selectedBlind.BlindName;
+        return selectedBlind;
     }
-    public string NextBlind()
+    public Blind NextBlind()
     {
         round++;
         if (round > maxRounds)
@@ -46,7 +46,7 @@ public class BlindManager : MonoBehaviour
 
         GameManager.instance.BlindStarted();
 
-        return selectedBlind.BlindName;
+        return selectedBlind;
     }
 
     public bool AddPlayHand()
@@ -80,11 +80,20 @@ public class BlindManager : MonoBehaviour
     {
         return rules.CardsPlay - handsPlayed + "";
     }
+    public int GetHandsLeftNumb()
+    {
+        return rules.CardsPlay - handsPlayed;
+    }
     public string GetDiscardsLeft()
     {
         return rules.Discards - discardsPlayed + "";
     }
 
+    public string IndexOfBlind(Blind blind)
+    {
+        return Array.IndexOf(rules.blinds, blind) + 1 + "/" + rules.blinds.Length;
+
+    }
 
     public int GetTarget() { return (int)target; }
     public Blind GetBlind() { return selectedBlind; }

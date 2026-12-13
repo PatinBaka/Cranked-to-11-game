@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,17 +18,45 @@ public class GameManager : MonoBehaviour
     public Rules rules;
     public PlayerData playerData;
     bool hasStarted;
+    SFXManager sfx;
+    List<Button> buttons;
+    List<Button> gameButtons = new List<Button>();
 
     void Awake()
     {
         instance = this;
 
     }
+    void Start()
+    {
+        sfx = SFXManager.instance;
+        buttons = FindObjectsByType<Button>().ToList();
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            if (buttons[i].gameObject.CompareTag("GameButton"))
+            {
+                gameButtons.Add(buttons[i]);
+                buttons[i].onClick.AddListener(clickedGameButton);
+                buttons.RemoveAt(i);
+                i--;
+            }
+            else
+                buttons[i].onClick.AddListener(clickedButton);
+
+        }
+
+
+    }
 
     public void StartGame()
     {
+
         if (playerData != null) Destroy(playerData);
         playerData = Instantiate(rules.startPlayerData);
+        for (int i = 0; i < rules.suits.Length; i++)
+        {
+            playerData.SuitMults.Add(rules.suits[i], rules.suits[i].multi);
+        }
 
         EnablePlay(false);
         MenuManager.instance.DisableMenus();
@@ -36,6 +67,8 @@ public class GameManager : MonoBehaviour
     }
     public void BlindStarted()
     {
+        sfx.PlaySound(rules.audioData.nextBlind
+        [UnityEngine.Random.Range(0, rules.audioData.nextBlind.Length)], 1f);
         OnBlindStart?.Invoke(BlindManager.instance.GetBlind());
 
     }
@@ -85,4 +118,14 @@ public class GameManager : MonoBehaviour
         box.SetLabel(icon, text);
     }
 
+    void clickedButton()
+    {
+        AudioClip clip = rules.audioData.click[UnityEngine.Random.Range(0, rules.audioData.click.Length)];
+        sfx.PlaySound(clip, 1f);
+    }
+    void clickedGameButton()
+    {
+        AudioClip clip = rules.audioData.clickGame[UnityEngine.Random.Range(0, rules.audioData.clickGame.Length)];
+        sfx.PlaySound(clip, 1f);
+    }
 }

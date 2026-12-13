@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdaad6fad55bda94dbf2fe89c9c2929c, type: 3}
   m_Name: Mult
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
-  Name: Upgrade Mult
+  Name: Upgrade Base Mult
   value: 5
-  icon: {fileID: 2525527795629182329, guid: 03a800508cb46d34ea9432fd73564147, type: 3}
+  icon: {fileID: -4598707004344925408, guid: 35f88791df085a14491bd58f60642c3a, type: 3}
   skill: {fileID: 11400000, guid: 3e566e0eacd5240458b87d613797ee18, type: 2}
   suit: {fileID: 0}

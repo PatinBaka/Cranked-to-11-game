@@ -5,7 +5,7 @@ using UnityEngine;
 public class MenuManager : MonoBehaviour
 {
     public static MenuManager instance { get; private set; }
-  
+
     [SerializeField] private GameObject[] menusObj;
     List<IStartableMenu> menus = new List<IStartableMenu>();
 
@@ -21,7 +21,7 @@ public class MenuManager : MonoBehaviour
         ChangeMenu(menus[0]);
 
     }
-   
+
 
     public void DisableMenus()
     {
@@ -30,6 +30,7 @@ public class MenuManager : MonoBehaviour
             menus[i].ExitMenu();
 
         }
+        Time.timeScale = 1;
     }
     public void ChangeMenu(IStartableMenu m)
     {
@@ -41,6 +42,7 @@ public class MenuManager : MonoBehaviour
                 menus[i].ExitMenu();
 
         }
+        Time.timeScale = 0;
 
     }
 

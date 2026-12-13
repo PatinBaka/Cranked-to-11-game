@@ -4,7 +4,7 @@ using UnityEngine;
 public class Rarity : ScriptableObject
 {
     public string Name;
-    [ColorUsage(false, true)]
+    [ColorUsage(true, true)]
     public Color color;
     [Range(0, 150)]
     public int percent;

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+
 public class DiceManager : MonoBehaviour, IPointerClickHandler
 {
     public static DiceManager instance { get; private set; }
@@ -18,6 +19,7 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
     private int lastDNumber;
     bool canPlay;
     public bool notWaiting;
+    public bool canSound;
 
     void Awake()
     {
@@ -64,6 +66,7 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
     IEnumerator WaitForDice()
     {
+        canSound = true;
         yield return new WaitForSeconds(0.5f);
 
         while (rb.linearVelocity.sqrMagnitude > 0.01f || rb.angularVelocity.sqrMagnitude > 0.01f)
@@ -71,8 +74,11 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
         int result = GetTopNumber();
         lastDNumber = result;
-        GameManager.instance.ChangeState(new Dealing(GameManager.instance, result));
-        
+
+        AudioClip clip = rules.audioData.diceEnd[Random.Range(0, rules.audioData.diceEnd.Length)];
+        SFXManager.instance.PlaySound(0, clip, 1f, false, () => GameManager.instance.ChangeState(new Dealing(GameManager.instance, result)));
+
+
     }
 
     int GetTopNumber()
@@ -92,5 +98,13 @@ public class DiceManager : MonoBehaviour, IPointerClickHandler
 
         return d;
     }
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.collider.CompareTag("BoxGround") && canSound)
+        {
+            AudioClip clip = rules.audioData.diceHit[Random.Range(0, rules.audioData.diceHit.Length)];
+            SFXManager.instance.PlaySound(clip, 1f);
+        }
 
+    }
 }
