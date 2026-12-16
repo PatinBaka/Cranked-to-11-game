@@ -7,12 +7,14 @@ public class MenuMain : MonoBehaviour, IStartableMenu
     [SerializeField] private GameObject menu;
     [SerializeField] private Button playBut;
     [SerializeField] private Button OptBut;
+    [SerializeField] private Button QuitBut;
 
 
     void Start()
     {
         playBut.onClick.AddListener(Play);
         OptBut.onClick.AddListener(Options);
+        QuitBut.onClick.AddListener(Quit);
 
 
     }
@@ -35,6 +37,11 @@ public class MenuMain : MonoBehaviour, IStartableMenu
     void Options()
     {
 
+
+    }
+    void Quit()
+    {
+        Application.Quit();
 
     }
 

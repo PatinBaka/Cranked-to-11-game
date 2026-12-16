@@ -4366,7 +4366,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 67.45999, y: 29.76001}
+  m_AnchoredPosition: {x: 67.46002, y: 29.76001}
   m_SizeDelta: {x: -611.54, y: -260.48}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &898447276
@@ -5666,6 +5666,7 @@ MonoBehaviour:
   menu: {fileID: 1461851107}
   playBut: {fileID: 1030520843}
   OptBut: {fileID: 2083656588}
+  QuitBut: {fileID: 2083656588}
 --- !u!1 &1112709706
 GameObject:
   m_ObjectHideFlags: 0
